@@ -7,13 +7,33 @@
   var SUPA_URL = 'https://gzrqkapwjwlwkvwtykfi.supabase.co';
   var SUPA_KEY = 'sb_publishable_EKs2eR3Du9MYSnUgeTFtBQ_vnOOFqHt';
   var THEMES = {
-    noel:      { blue:'#b3261e', light:'#e0605a', orange:'#f2c14e', msg:'🎄 Joyeuses fêtes de fin d\'année ! L\'équipe Technik-Home vous souhaite de belles fêtes.', flocons:'❄', traineau:true, bandeau:'#7f1d1d' },
+    noel:      { blue:'#b3261e', light:'#e0605a', orange:'#f2c14e', msg:'🎄 La société Technik-Home vous souhaite de bonnes fêtes de fin d\'année.', flocons:'❄', traineau:true, bandeau:'#7f1d1d' },
     nouvelan:  { blue:'#a8821a', light:'#d9b84a', orange:'#e6e9f0', msg:'✨ Bonne année ! Technik-Home vous souhaite le meilleur pour cette nouvelle année.', flocons:'✨', bandeau:'#6b5410' },
     paques:    { blue:'#2e9e6e', light:'#7fd1ad', orange:'#f4d03f', msg:'🐣 Joyeuses Pâques de la part de Technik-Home !', flocons:'', decor:'oeufs', bandeau:'#1f6e4b' },
     halloween: { blue:'#7b3fc4', light:'#a56fe0', orange:'#ff7a1a', msg:'🎃 Joyeux Halloween ! Pas de panique, Technik-Home répare même les appareils hantés.', flocons:'', decor:'toiles', bandeau:'#4a2580' }
   };
+  var ORDRE = ['noel','nouvelan','paques','halloween'];
+  var CURSEURS = {
+    noel: {
+      def: { hx: 16, hy: 3, svg: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M16 1l1.6 3.4 3.7.5-2.7 2.6.7 3.7L16 9.4l-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z" fill="#f7c948" stroke="#b8860b" stroke-width=".6"/><path d="M16 8L8 17h4l-5 7h18l-5-7h4z" fill="#2e7d32" stroke="#14532d" stroke-width=".9" stroke-linejoin="round"/><rect x="14" y="24" width="4" height="5" fill="#6d4320"/><circle cx="13" cy="21" r="1.3" fill="#e53935"/><circle cx="19.5" cy="19" r="1.3" fill="#e53935"/><circle cx="16" cy="14" r="1.1" fill="#f7c948"/></svg>' },
+      ptr: { hx: 16, hy: 3, svg: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="5" r="5" fill="#f7c948" opacity=".35"/><path d="M16 1l1.6 3.4 3.7.5-2.7 2.6.7 3.7L16 9.4l-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z" fill="#ffd54f" stroke="#b8860b" stroke-width=".6"/><path d="M16 8L8 17h4l-5 7h18l-5-7h4z" fill="#43a047" stroke="#14532d" stroke-width=".9" stroke-linejoin="round"/><rect x="14" y="24" width="4" height="5" fill="#6d4320"/><circle cx="13" cy="21" r="1.4" fill="#ff5252"/><circle cx="19.5" cy="19" r="1.4" fill="#ff5252"/><circle cx="16" cy="14" r="1.2" fill="#fff"/></svg>' }
+    },
+    halloween: {
+      def: { hx: 11, hy: 2, svg: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><g transform="rotate(-20 16 16)" stroke="#5b5340" stroke-width=".9" stroke-linejoin="round" fill="#eee9d8"><path d="M16 1.5c2 0 3 1.6 3 3.4V10h-6V4.9C13 3.1 14 1.5 16 1.5z" fill="#eee9d8"/><circle cx="16" cy="11" r="3.3"/><path d="M13 12.5h6l.6 6.5h-7.2z"/><circle cx="16" cy="20" r="3.7"/><path d="M12.6 21.5h6.8l.8 5h-8.4z"/><path d="M10 26h12c2.4 0 3.8 1.8 3.8 3.4V31H6.2v-1.6C6.2 27.8 7.6 26 10 26z"/><path d="M10 28.5v2.5M13.5 28.2v2.8M17 28.2v2.8M20.5 28.5v2.5" fill="none"/></g></svg>' },
+      ptr: { hx: 11, hy: 2, svg: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><g transform="rotate(-20 16 16)" stroke="#e65100" stroke-width=".9" stroke-linejoin="round" fill="#eee9d8"><path d="M16 1.5c2 0 3 1.6 3 3.4V10h-6V4.9C13 3.1 14 1.5 16 1.5z" fill="#ffb74d"/><circle cx="16" cy="11" r="3.3"/><path d="M13 12.5h6l.6 6.5h-7.2z"/><circle cx="16" cy="20" r="3.7"/><path d="M12.6 21.5h6.8l.8 5h-8.4z"/><path d="M10 26h12c2.4 0 3.8 1.8 3.8 3.4V31H6.2v-1.6C6.2 27.8 7.6 26 10 26z"/><path d="M10 28.5v2.5M13.5 28.2v2.8M17 28.2v2.8M20.5 28.5v2.5" fill="none"/></g></svg>' }
+    },
+    paques: {
+      def: { hx: 12, hy: 3, svg: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><g transform="rotate(-18 16 16)"><path d="M16 2C10.5 2 6.5 11 6.5 18.5 6.5 25 10.5 30 16 30s9.5-5 9.5-11.5C25.5 11 21.5 2 16 2z" fill="#ffb3c7" stroke="#c2185b" stroke-width=".9"/><path d="M7 17.5q4.5-3.5 9 0t9 0" stroke="#8b6cf0" stroke-width="2" fill="none"/><path d="M8 22.5q4-3 8 0t8 0" stroke="#5cc08a" stroke-width="1.6" fill="none"/><circle cx="12" cy="11" r="1.4" fill="#f4c430"/><circle cx="19" cy="12" r="1.4" fill="#4aa8de"/><circle cx="16" cy="26" r="1.3" fill="#f4c430"/></g></svg>' },
+      ptr: { hx: 12, hy: 5, svg: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M9 6C7.5 1.5 9.5 1 10.6 2.5 12 4 12.5 6 12.4 8zM17 7c.5-4.5 2.5-5.5 3.5-4 1.2 1.7.7 3.7 0 5.5z" fill="#fff" stroke="#9e9e9e" stroke-width=".8"/><g transform="rotate(-8 16 18)"><path d="M16 6C10.8 6 7 14 7 20.5 7 26 10.8 30 16 30s9-4 9-9.5C25 14 21.2 6 16 6z" fill="#fff1a8" stroke="#b8860b" stroke-width=".9"/><path d="M7.5 20q4.2-3.5 8.5 0t8.5 0" stroke="#ff7aa2" stroke-width="2" fill="none"/><circle cx="12" cy="14" r="1.3" fill="#5cc08a"/><circle cx="19.5" cy="15" r="1.3" fill="#8b6cf0"/></g></svg>' }
+    },
+    nouvelan: {
+      def: { hx: 6, hy: 6, svg: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M9 9L28 28" stroke="#2b2438" stroke-width="3.6" stroke-linecap="round"/><path d="M9 9L28 28" stroke="#7a6a99" stroke-width="2" stroke-linecap="round"/><path d="M20 20l5 5" stroke="#f7c948" stroke-width="2" stroke-linecap="round"/><path d="M6 0.5l1.8 4.2 4.5.4-3.4 3 1 4.4L6 10.3l-3.9 2.2 1-4.4-3.4-3 4.5-.4z" transform="translate(0 0)" fill="#ffd54f" stroke="#b8860b" stroke-width=".7"/><circle cx="14" cy="4" r="1" fill="#fff"/><circle cx="3" cy="16" r="1" fill="#fff"/></svg>' },
+      ptr: { hx: 6, hy: 6, svg: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M9 9L28 28" stroke="#2b2438" stroke-width="3.6" stroke-linecap="round"/><path d="M9 9L28 28" stroke="#7a6a99" stroke-width="2" stroke-linecap="round"/><path d="M20 20l5 5" stroke="#f7c948" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="6" r="6" fill="#ffd54f" opacity=".3"/><path d="M6 0.5l1.8 4.2 4.5.4-3.4 3 1 4.4L6 10.3l-3.9 2.2 1-4.4-3.4-3 4.5-.4z" fill="#fff59d" stroke="#b8860b" stroke-width=".7"/><path d="M15 2v4M13 4h4M2 17v4M0 19h4M20 9v3M18.5 10.5h3" stroke="#ffd54f" stroke-width="1.1" stroke-linecap="round"/></svg>' }
+    }
+  };
+
   var appliqué = false;
-  function appliquer(nom, message){
+  function appliquer(nom, message, curseur){
     var t = THEMES[nom];
     if(!t || appliqué) return;
     appliqué = true;
@@ -44,6 +64,14 @@
       + '@keyframes theme-descend{0%,100%{height:30px;}50%{height:62px;}}'
       + '.theme-arai{position:absolute;left:0;bottom:-36px;width:38px;height:38px;transform:translateX(-18px);}'
       + '@media (prefers-reduced-motion:reduce){.theme-flocon,#theme-traineau,.theme-oeuf,.theme-fil{display:none;}}';
+    // Curseur thématique (souris uniquement : ignoré sur écran tactile)
+    var cu = CURSEURS[nom];
+    if(cu && curseur !== false){
+      var u = function(c){ return 'url("data:image/svg+xml;utf8,' + encodeURIComponent(c.svg) + '") ' + c.hx + ' ' + c.hy; };
+      css += '@media (pointer:fine){html,body{cursor:' + u(cu.def) + ',auto !important;}'
+        + 'a,button,select,summary,label,[role=button],[onclick],.btn,input[type=submit],input[type=button],input[type=checkbox],input[type=radio]{cursor:' + u(cu.ptr) + ',pointer !important;}'
+        + 'input[type=text],input[type=email],input[type=tel],input[type=number],textarea{cursor:text !important;}}';
+    }
     var style = document.createElement('style');
     style.textContent = css;
     document.head.appendChild(style);
@@ -166,19 +194,60 @@
     if(document.body) init(); else document.addEventListener('DOMContentLoaded', init);
   }
 
-  // Applique tout de suite le dernier thème connu (évite le clignotement), puis vérifie auprès de la base
-  var cache = null;
-  try{ cache = JSON.parse(localStorage.getItem('theme-site') || 'null'); }catch(e){}
-  if(cache && cache.nom) appliquer(cache.nom, cache.message);
+  // ---------- Choix automatique du thème selon les dates ----------
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function iso(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function paquesDe(an){ // algorithme de calcul de la date de Pâques (calendrier grégorien)
+    var a = an % 19, b = Math.floor(an / 100), c = an % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25),
+        g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+        l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+        mois = Math.floor((h + l - 7 * m + 114) / 31), jour = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(an, mois - 1, jour);
+  }
+  function plageParDefaut(ev, an){
+    if(ev === 'noel') return [an + '-12-01', an + '-12-26'];
+    if(ev === 'nouvelan') return [an + '-12-27', (an + 1) + '-01-05'];
+    if(ev === 'halloween') return [an + '-10-20', an + '-10-31'];
+    var p = paquesDe(an), d = new Date(p), f = new Date(p);
+    d.setDate(d.getDate() - 7); f.setDate(f.getDate() + 3);
+    return [iso(d), iso(f)];
+  }
+  // Renvoie { nom, message, curseur } ou null (aucun thème)
+  function themeActif(mode, cfg){
+    cfg = cfg || {};
+    var nom = null, auj = iso(new Date()), an = new Date().getFullYear();
+    if(THEMES[mode]) nom = mode;
+    else if(mode === 'auto' || !mode){
+      for(var k = 0; k < ORDRE.length && !nom; k++){
+        var ev = ORDRE[k], c = cfg[ev] || {};
+        if(c.actif === false) continue;
+        if(c.debut && c.fin){ if(auj >= c.debut && auj <= c.fin) nom = ev; continue; }
+        for(var y = an - 1; y <= an + 1 && !nom; y++){
+          var pl = plageParDefaut(ev, y);
+          if(auj >= pl[0] && auj <= pl[1]) nom = ev;
+        }
+      }
+    }
+    if(!nom) return null;
+    return { nom: nom, message: ((cfg[nom] || {}).message || '').trim(), curseur: cfg.curseur !== false };
+  }
 
-  fetch(SUPA_URL + '/rest/v1/agenda_config?id=eq.1&select=theme_site,theme_message', {
+  // Applique tout de suite le dernier réglage connu (évite le clignotement), puis vérifie auprès de la base
+  var cache = null;
+  try{ cache = JSON.parse(localStorage.getItem('theme-site-cfg') || 'null'); }catch(e){}
+  var avant = cache ? themeActif(cache.mode, cache.cfg) : null;
+  if(avant) appliquer(avant.nom, avant.message, avant.curseur);
+
+  fetch(SUPA_URL + '/rest/v1/agenda_config?id=eq.1&select=theme_site,theme_config', {
     headers: { apikey: SUPA_KEY, Authorization: 'Bearer ' + SUPA_KEY }
   }).then(function(r){ return r.json(); }).then(function(rows){
     var d = rows && rows[0] ? rows[0] : {};
-    var nom = d.theme_site || 'aucun';
-    var message = d.theme_message || '';
-    try{ localStorage.setItem('theme-site', JSON.stringify({ nom: nom, message: message })); }catch(e){}
-    var change = !cache || cache.nom !== nom || (cache.message || '') !== message;
-    if(change && (appliqué || nom !== 'aucun')){ location.reload(); }
+    var mode = d.theme_site || 'auto';
+    var cfg = {};
+    try{ cfg = d.theme_config ? JSON.parse(d.theme_config) : {}; }catch(e){}
+    try{ localStorage.setItem('theme-site-cfg', JSON.stringify({ mode: mode, cfg: cfg })); }catch(e){}
+    var apres = themeActif(mode, cfg);
+    var change = JSON.stringify(avant) !== JSON.stringify(apres);
+    if(change && (appliqué || apres)){ location.reload(); }
   }).catch(function(){});
 })();
