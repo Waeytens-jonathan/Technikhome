@@ -10,7 +10,7 @@
     noel:      { blue:'#b3261e', light:'#e0605a', orange:'#f2c14e', msg:'🎄 La société Technik-Home vous souhaite de bonnes fêtes de fin d\'année.', flocons:'❄', traineau:true, bandeau:'#7f1d1d' },
     nouvelan:  { blue:'#a8821a', light:'#d9b84a', orange:'#e6e9f0', msg:'✨ Bonne année ! Technik-Home vous souhaite le meilleur pour cette nouvelle année.', flocons:'✨', bandeau:'#6b5410' },
     paques:    { blue:'#2e9e6e', light:'#7fd1ad', orange:'#f4d03f', msg:'🐣 Joyeuses Pâques de la part de Technik-Home !', flocons:'', decor:'oeufs', bandeau:'#1f6e4b' },
-    halloween: { blue:'#7b3fc4', light:'#a56fe0', orange:'#ff7a1a', msg:'🎃 Joyeux Halloween ! Pas de panique, Technik-Home répare même les appareils hantés.', flocons:'', decor:'toiles', sorciere:true, bandeau:'#4a2580' }
+    halloween: { blue:'#7b3fc4', light:'#a56fe0', orange:'#ff7a1a', msg:'🎃 Joyeux Halloween de la part de Technik-Home !', flocons:'', decor:'toiles', sorciere:true, bandeau:'#4a2580' }
   };
   var ORDRE = ['noel','nouvelan','paques','halloween'];
   var CURSEURS = {
@@ -43,9 +43,10 @@
     // 1) Accents de couleur (les variables sont déjà utilisées par toutes les pages)
     var css = '#foam-canvas{display:none !important;}:root{--blue:' + t.blue + ' !important;--blue-light:' + t.light + ' !important;--orange:' + t.orange + ' !important;}'
       // Pastille de message, sous l'en-tête du site (suit sa position, disparaît quand on fait défiler la page)
-      + '#theme-bandeau{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:95;width:max-content;max-width:min(92vw,620px);display:flex;align-items:center;gap:0.5rem;'
-      + 'background:linear-gradient(135deg,' + t.bandeau + 'ee,' + t.bandeau + 'cc);color:#fff;font-size:0.74rem;letter-spacing:0.02em;padding:0.28rem 0.4rem 0.28rem 1rem;line-height:1.3;font-family:inherit;'
+      + '#theme-bandeau{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:95;width:max-content;max-width:96vw;box-sizing:border-box;display:flex;align-items:center;gap:0.5rem;'
+      + 'background:linear-gradient(135deg,' + t.bandeau + 'ee,' + t.bandeau + 'cc);color:#fff;font-size:0.74rem;letter-spacing:0.02em;padding:0.28rem 0.4rem 0.28rem 2.1rem;line-height:1.3;text-align:center;font-family:inherit;'
       + 'border:1px solid rgba(255,255,255,0.25);border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,0.3);backdrop-filter:blur(6px);transition:opacity .35s,transform .35s;}'
+      + '#theme-bandeau span{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}'
       + '#theme-bandeau.theme-cache{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(-8px);}'
       + '#theme-bandeau button{background:rgba(255,255,255,0.18);border:none;color:#fff;font-size:0.7rem;cursor:pointer;width:1.4rem;height:1.4rem;border-radius:50%;flex:none;padding:0;line-height:1;}'
       + '.theme-flocon{position:fixed;top:-2rem;z-index:5;pointer-events:none;opacity:0.55;user-select:none;animation:theme-chute linear infinite;}'
@@ -102,6 +103,16 @@
         x.onclick = function(){ b.remove(); try{ sessionStorage.setItem('theme-bandeau-ferme', '1'); }catch(e){} };
         b.appendChild(x);
         document.body.appendChild(b);
+        // Tout sur une seule ligne : la police se réduit si l'écran est étroit
+        var ajuster = function(){
+          var taille = 0.74; sp.style.fontSize = taille + 'rem';
+          sp.style.whiteSpace = 'nowrap';
+          while(sp.scrollWidth > sp.clientWidth && taille > 0.62){ taille -= 0.02; sp.style.fontSize = taille + 'rem'; }
+          // Écran trop étroit pour rester lisible sur une seule ligne : on revient à deux lignes plutôt que de rendre le texte minuscule
+          if(sp.scrollWidth > sp.clientWidth){ sp.style.whiteSpace = 'normal'; sp.style.fontSize = '0.68rem'; }
+        };
+        ajuster();
+        window.addEventListener('resize', ajuster);
         window.addEventListener('scroll', function(){ var cache = window.scrollY > 60; b.classList.toggle('theme-cache', cache); document.querySelectorAll('.theme-toile').forEach(function(w){ w.classList.toggle('theme-cache', cache); }); }, { passive: true });
       }
       // Traîneau (thème Noël) : un premier passage après quelques secondes, puis de temps en temps
