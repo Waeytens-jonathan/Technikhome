@@ -10,7 +10,7 @@
     noel:      { blue:'#b3261e', light:'#e0605a', orange:'#f2c14e', msg:'🎄 La société Technik-Home vous souhaite de bonnes fêtes de fin d\'année.', flocons:'❄', traineau:true, bandeau:'#7f1d1d' },
     nouvelan:  { blue:'#a8821a', light:'#d9b84a', orange:'#e6e9f0', msg:'✨ Bonne année ! Technik-Home vous souhaite le meilleur pour cette nouvelle année.', flocons:'✨', bandeau:'#6b5410' },
     paques:    { blue:'#2e9e6e', light:'#7fd1ad', orange:'#f4d03f', msg:'🐣 Joyeuses Pâques de la part de Technik-Home !', flocons:'', decor:'oeufs', bandeau:'#1f6e4b' },
-    halloween: { blue:'#7b3fc4', light:'#a56fe0', orange:'#ff7a1a', msg:'🎃 Joyeux Halloween ! Pas de panique, Technik-Home répare même les appareils hantés.', flocons:'', decor:'toiles', bandeau:'#4a2580' }
+    halloween: { blue:'#7b3fc4', light:'#a56fe0', orange:'#ff7a1a', msg:'🎃 Joyeux Halloween ! Pas de panique, Technik-Home répare même les appareils hantés.', flocons:'', decor:'toiles', sorciere:true, bandeau:'#4a2580' }
   };
   var ORDRE = ['noel','nouvelan','paques','halloween'];
   var CURSEURS = {
@@ -105,10 +105,35 @@
         window.addEventListener('scroll', function(){ var cache = window.scrollY > 60; b.classList.toggle('theme-cache', cache); document.querySelectorAll('.theme-toile').forEach(function(w){ w.classList.toggle('theme-cache', cache); }); }, { passive: true });
       }
       // Traîneau (thème Noël) : un premier passage après quelques secondes, puis de temps en temps
-      if(t.traineau){
+      if(t.traineau || t.sorciere){
         var tr = document.createElement('div');
         tr.id = 'theme-traineau';
-        tr.innerHTML = '<svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+        var svgSorciere = '<svg viewBox="0 -8 120 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+          // balai : manche vers l'avant (droite), brins à l'arrière (gauche)
+          + '<path d="M22 27 L108 21" stroke="#8d5a2b" stroke-width="3" stroke-linecap="round"/>'
+          + '<path d="M24 27 L5 20 M24 27 L3 25.5 M24 27 L4 31 M24 27 L8 35.5 M24 27 L7 17" stroke="#d4a017" stroke-width="2.4" stroke-linecap="round"/>'
+          + '<path d="M20 22.5 L26 31.5" stroke="#6d4320" stroke-width="3" stroke-linecap="round"/>'
+          // cape qui flotte vers l'arrière
+          + '<path d="M62 14 Q44 14 36 22 Q50 20 60 25 Z" fill="#2a1a3f"/>'
+          // jambes pendantes
+          + '<path d="M62 24 L60 32 L65 33 M67 24 L68 32 L73 32.5" stroke="#2a1a3f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+          + '<path d="M65 33 L68 33.5 M73 32.5 L76 33" stroke="#7b3fc4" stroke-width="3" stroke-linecap="round"/>'
+          // corps
+          + '<path d="M58 14 Q66 11 71 15 L73 25 L58 26 Z" fill="#3b2457"/>'
+          // bras vers le manche
+          + '<path d="M70 17 Q80 19 86 22" stroke="#3b2457" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="87" cy="22" r="2" fill="#9ccc65"/>'
+          // cheveux (derrière la tête)
+          + '<path d="M63.5 7 Q58 11 59.5 18 M65 9 Q61.5 14 63 19.5" stroke="#ff7a1a" stroke-width="2.2" stroke-linecap="round" fill="none"/>'
+          // tête
+          + '<circle cx="68" cy="9" r="5.6" fill="#9ccc65"/><path d="M72.5 9 L79 11.5 L73 12.5 Z" fill="#9ccc65"/>'
+          + '<circle cx="70.5" cy="8" r="1.3" fill="#fff"/><circle cx="70.9" cy="8.1" r=".7" fill="#1a1028"/>'
+          + '<path d="M66 12.5 Q69 14 72 12.3" stroke="#ffb3d1" stroke-width=".9" fill="none" stroke-linecap="round"/><circle cx="66.2" cy="10.7" r="1" fill="#ff8fb8" opacity=".7"/>'
+          // chapeau pointu dont la pointe retombe vers l'arrière
+          + '<ellipse cx="68" cy="4.6" rx="8.5" ry="1.9" fill="#1a1028"/>'
+          + '<path d="M62 4.2 Q61 -2 54 -7 Q67 -4.5 74 4.2 Z" fill="#1a1028"/>'
+          + '<path d="M62.3 3.4 Q68 1.8 73.6 3.4" stroke="#ff7a1a" stroke-width="1.7" fill="none"/>'
+          + '</svg>';
+        tr.innerHTML = t.sorciere ? svgSorciere : '<svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
           // renne (devant, face à la direction du vol)
           + '<g transform="translate(78,0)">'
           + '<ellipse cx="22" cy="21" rx="11" ry="5.5" fill="#8b5a2b"/><circle cx="35" cy="15" r="4.2" fill="#8b5a2b"/><circle cx="38.6" cy="16" r="1.5" fill="#e53935"/>'
