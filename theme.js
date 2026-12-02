@@ -69,13 +69,16 @@
         var tr = document.createElement('div');
         tr.id = 'theme-traineau';
         tr.innerHTML = '<svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
-          // renne
+          // renne (devant, face à la direction du vol)
+          + '<g transform="translate(78,0)">'
           + '<ellipse cx="22" cy="21" rx="11" ry="5.5" fill="#8b5a2b"/><circle cx="35" cy="15" r="4.2" fill="#8b5a2b"/><circle cx="38.6" cy="16" r="1.5" fill="#e53935"/>'
           + '<path d="M33 11 L31 5 M33 11 L36 6 M31 8 L28.5 7 M36 8 L38.5 6.5" stroke="#6d4320" stroke-width="1.3" stroke-linecap="round" fill="none"/>'
           + '<path d="M14 25 L12 34 M19 26 L19 35 M27 26 L29 34 M31 25 L34 33" stroke="#6d4320" stroke-width="1.8" stroke-linecap="round"/>'
-          // harnais
-          + '<path d="M32 20 Q50 22 62 24" stroke="#d4a017" stroke-width="1" fill="none"/>'
-          // traîneau
+          + '</g>'
+          // harnais (du traîneau vers le renne)
+          + '<path d="M58 21 Q80 23 96 21" stroke="#d4a017" stroke-width="1" fill="none"/>'
+          // traîneau (derrière)
+          + '<g transform="translate(-54,0)">'
           + '<path d="M58 24 L106 24 Q112 24 112 18 L112 15 L103 20 L66 20 Z" fill="#c62828"/>'
           + '<path d="M56 32 Q60 30 70 30 L108 30 Q114 30 114 24" stroke="#d4a017" stroke-width="2" stroke-linecap="round" fill="none"/>'
           + '<path d="M70 30 L70 25 M96 30 L96 25" stroke="#d4a017" stroke-width="1.5"/>'
@@ -84,6 +87,7 @@
           // Père Noël
           + '<circle cx="97" cy="14" r="4.2" fill="#f5d0b0"/><path d="M92 14 L98 4 L103 13 Z" fill="#e53935"/><circle cx="98" cy="4" r="1.6" fill="#fff"/>'
           + '<rect x="92" y="12.5" width="11" height="2.2" rx="1" fill="#fff"/><path d="M94 17 Q97 22 101 17 L101 20 L94 20 Z" fill="#fff"/>'
+          + '</g>'
           + '</svg>';
         document.body.appendChild(tr);
         var lancer = function(){
