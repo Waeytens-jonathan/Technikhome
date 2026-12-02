@@ -20,8 +20,8 @@
     if(message) t = Object.assign({}, t, { msg: message });
     // 1) Accents de couleur (les variables sont déjà utilisées par toutes les pages)
     var css = ':root{--blue:' + t.blue + ' !important;--blue-light:' + t.light + ' !important;--orange:' + t.orange + ' !important;}'
-      + '#theme-bandeau{background:' + t.bandeau + ';color:#fff;text-align:center;font-size:0.82rem;padding:0.45rem 2.2rem 0.45rem 0.8rem;position:relative;line-height:1.35;font-family:inherit;}'
-      + '#theme-bandeau button{position:absolute;right:0.5rem;top:50%;transform:translateY(-50%);background:none;border:none;color:#fff;font-size:1rem;cursor:pointer;opacity:0.7;padding:0.2rem 0.4rem;}'
+      + '#theme-bandeau{position:fixed;left:50%;bottom:0.8rem;transform:translateX(-50%);z-index:90;width:max-content;max-width:min(92vw,560px);background:' + t.bandeau + ';color:#fff;text-align:center;font-size:0.82rem;padding:0.5rem 2.4rem 0.5rem 1rem;line-height:1.35;font-family:inherit;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,0.35);}'
+      + '#theme-bandeau button{position:absolute;right:0.7rem;top:50%;transform:translateY(-50%);background:none;border:none;color:#fff;font-size:1rem;cursor:pointer;opacity:0.7;padding:0.2rem 0.4rem;}'
       + '.theme-flocon{position:fixed;top:-2rem;z-index:5;pointer-events:none;opacity:0.55;user-select:none;animation:theme-chute linear infinite;}'
       + '@keyframes theme-chute{to{transform:translateY(110vh) rotate(180deg);}}'
       + '@media (prefers-reduced-motion:reduce){.theme-flocon{display:none;}}';
@@ -30,7 +30,7 @@
     document.head.appendChild(style);
 
     function init(){
-      // 2) Bandeau discret en haut de page (fermable pour la visite en cours)
+      // 2) Message discret en bas de page, au-dessus du contenu (fermable pour la visite en cours) — ne gêne ni l'en-tête ni la bannière de fermeture
       if(!sessionStorage.getItem('theme-bandeau-ferme')){
         var b = document.createElement('div');
         b.id = 'theme-bandeau';
@@ -39,7 +39,7 @@
         x.type = 'button'; x.setAttribute('aria-label', 'Fermer'); x.textContent = '✕';
         x.onclick = function(){ b.remove(); try{ sessionStorage.setItem('theme-bandeau-ferme', '1'); }catch(e){} };
         b.appendChild(x);
-        document.body.insertBefore(b, document.body.firstChild);
+        document.body.appendChild(b);
       }
       // 3) Quelques flocons / étincelles très légers (désactivés si « réduire les animations »)
       if(t.flocons){
