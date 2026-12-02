@@ -9,8 +9,8 @@
   var THEMES = {
     noel:      { blue:'#b3261e', light:'#e0605a', orange:'#f2c14e', msg:'🎄 Joyeuses fêtes de fin d\'année ! L\'équipe Technik-Home vous souhaite de belles fêtes.', flocons:'❄', traineau:true, bandeau:'#7f1d1d' },
     nouvelan:  { blue:'#a8821a', light:'#d9b84a', orange:'#e6e9f0', msg:'✨ Bonne année ! Technik-Home vous souhaite le meilleur pour cette nouvelle année.', flocons:'✨', bandeau:'#6b5410' },
-    paques:    { blue:'#2e9e6e', light:'#7fd1ad', orange:'#f4d03f', msg:'🐣 Joyeuses Pâques de la part de Technik-Home !', flocons:'', bandeau:'#1f6e4b' },
-    halloween: { blue:'#7b3fc4', light:'#a56fe0', orange:'#ff7a1a', msg:'🎃 Joyeux Halloween ! Pas de panique, Technik-Home répare même les appareils hantés.', flocons:'', bandeau:'#4a2580' }
+    paques:    { blue:'#2e9e6e', light:'#7fd1ad', orange:'#f4d03f', msg:'🐣 Joyeuses Pâques de la part de Technik-Home !', flocons:'', decor:'oeufs', bandeau:'#1f6e4b' },
+    halloween: { blue:'#7b3fc4', light:'#a56fe0', orange:'#ff7a1a', msg:'🎃 Joyeux Halloween ! Pas de panique, Technik-Home répare même les appareils hantés.', flocons:'', decor:'toiles', bandeau:'#4a2580' }
   };
   var appliqué = false;
   function appliquer(nom, message){
@@ -34,7 +34,16 @@
       + '#theme-traineau svg{display:block;width:100%;height:100%;animation:theme-bobine 1.6s ease-in-out infinite;filter:drop-shadow(0 3px 4px rgba(0,0,0,0.35));}'
       + '@keyframes theme-vol{0%{transform:translateX(-140px);opacity:0;}6%{opacity:1;}94%{opacity:1;}100%{transform:translateX(calc(100vw + 20px));opacity:0;}}'
       + '@keyframes theme-bobine{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-6px) rotate(2deg);}}'
-      + '@media (prefers-reduced-motion:reduce){.theme-flocon,#theme-traineau{display:none;}}';
+      // Décors Pâques (œufs qui descendent doucement) et Halloween (toiles + petites araignées)
+      + '.theme-oeuf{position:fixed;top:-3rem;z-index:5;pointer-events:none;opacity:0.85;animation:theme-chute-oeuf linear infinite;}'
+      + '@keyframes theme-chute-oeuf{0%{transform:translateY(0) translateX(0) rotate(-12deg);}25%{transform:translateY(28vh) translateX(14px) rotate(10deg);}50%{transform:translateY(56vh) translateX(-10px) rotate(-10deg);}75%{transform:translateY(84vh) translateX(12px) rotate(12deg);}100%{transform:translateY(112vh) translateX(0) rotate(-12deg);}}'
+      + '.theme-toile{position:fixed;z-index:93;pointer-events:none;width:120px;height:120px;opacity:0.6;transition:opacity .35s;}'
+      + '.theme-toile.droite{right:0;transform:scaleX(-1);} .theme-toile.gauche{left:0;}'
+      + '.theme-toile.theme-cache{opacity:0;}'
+      + '.theme-fil{position:absolute;width:1px;background:rgba(255,255,255,0.55);left:50%;top:0;transform-origin:top;animation:theme-descend 9s ease-in-out infinite;}'
+      + '@keyframes theme-descend{0%,100%{height:30px;}50%{height:62px;}}'
+      + '.theme-arai{position:absolute;left:0;bottom:-36px;width:38px;height:38px;transform:translateX(-18px);}'
+      + '@media (prefers-reduced-motion:reduce){.theme-flocon,#theme-traineau,.theme-oeuf,.theme-fil{display:none;}}';
     var style = document.createElement('style');
     style.textContent = css;
     document.head.appendChild(style);
@@ -47,6 +56,7 @@
       var el2 = document.getElementById('theme-traineau');
       if(el1) el1.style.top = (bas + 6) + 'px';
       if(el2) el2.style.top = (bas + 50) + 'px';
+      document.querySelectorAll('.theme-toile').forEach(function(w){ w.style.top = bas + 'px'; });
     }
 
     function init(){
@@ -62,7 +72,7 @@
         x.onclick = function(){ b.remove(); try{ sessionStorage.setItem('theme-bandeau-ferme', '1'); }catch(e){} };
         b.appendChild(x);
         document.body.appendChild(b);
-        window.addEventListener('scroll', function(){ b.classList.toggle('theme-cache', window.scrollY > 60); }, { passive: true });
+        window.addEventListener('scroll', function(){ var cache = window.scrollY > 60; b.classList.toggle('theme-cache', cache); document.querySelectorAll('.theme-toile').forEach(function(w){ w.classList.toggle('theme-cache', cache); }); }, { passive: true });
       }
       // Traîneau (thème Noël) : un premier passage après quelques secondes, puis de temps en temps
       if(t.traineau){
@@ -102,6 +112,42 @@
       // La bannière de fermeture et l'en-tête peuvent apparaître un peu après le chargement : on réajuste au début
       var essais = 0;
       var suivi = setInterval(function(){ sousEntete(); if(++essais > 16) clearInterval(suivi); }, 500);
+      // Décor selon le thème
+      if(t.decor === 'oeufs'){
+        var couleurs = [['#ffb3c7','#ff7aa2'],['#b9e4c9','#5cc08a'],['#fff1a8','#f4c430'],['#c8b6ff','#8b6cf0'],['#a8dcf5','#4aa8de']];
+        for(var e = 0; e < 12; e++){
+          var c = couleurs[e % couleurs.length];
+          var o = document.createElement('span');
+          o.className = 'theme-oeuf';
+          var w = 16 + Math.floor(Math.random() * 10);
+          o.innerHTML = '<svg width="' + w + '" height="' + Math.round(w * 1.3) + '" viewBox="0 0 20 26" aria-hidden="true">'
+            + '<path d="M10 1C5.5 1 2 9 2 15.5 2 21 5.5 25 10 25s8-4 8-9.5C18 9 14.5 1 10 1z" fill="' + c[0] + '"/>'
+            + '<path d="M3 15 Q6.5 12 10 15 T17 15" stroke="' + c[1] + '" stroke-width="1.8" fill="none"/>'
+            + '<circle cx="7" cy="20" r="1.4" fill="' + c[1] + '"/><circle cx="13" cy="20" r="1.4" fill="' + c[1] + '"/><circle cx="10" cy="8" r="1.4" fill="' + c[1] + '"/></svg>';
+          o.style.left = (Math.random() * 96) + 'vw';
+          o.style.animationDuration = (20 + Math.random() * 16) + 's';
+          o.style.animationDelay = (-Math.random() * 30) + 's';
+          document.body.appendChild(o);
+        }
+      }
+      if(t.decor === 'toiles'){
+        var toileSvg = '<svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><g stroke="#fff" stroke-width="1" fill="none" stroke-linecap="round">'
+          + '<path d="M0 0 L120 0 M0 0 L110 40 M0 0 L85 85 M0 0 L40 110 M0 0 L0 120"/>'
+          + '<path d="M26 0 Q22 20 0 26 M52 0 Q46 40 0 52 M78 0 Q70 62 0 78 M104 0 Q92 84 0 104"/></g></svg>';
+        var araignee = '<svg class="theme-arai" viewBox="0 0 28 28" aria-hidden="true">'
+          + '<g stroke="#2a1a3f" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M6 15 L1 11 M6 17 L1 18 M7 20 L3 25 M9 21 L8 26 M22 15 L27 11 M22 17 L27 18 M21 20 L25 25 M19 21 L20 26"/></g>'
+          + '<ellipse cx="14" cy="18" rx="7.5" ry="6.5" fill="#3b2457"/><circle cx="14" cy="11" r="6.5" fill="#4a2c6d"/>'
+          + '<circle cx="11.3" cy="10.5" r="2.7" fill="#fff"/><circle cx="16.7" cy="10.5" r="2.7" fill="#fff"/>'
+          + '<circle cx="11.8" cy="11" r="1.3" fill="#1a1028"/><circle cx="16.2" cy="11" r="1.3" fill="#1a1028"/>'
+          + '<path d="M11.5 14.5 Q14 16.8 16.5 14.5" stroke="#ffb3d1" stroke-width="1.1" fill="none" stroke-linecap="round"/>'
+          + '<circle cx="8.8" cy="13.6" r="1.1" fill="#ff8fb8" opacity="0.7"/><circle cx="19.2" cy="13.6" r="1.1" fill="#ff8fb8" opacity="0.7"/></svg>';
+        ['gauche','droite'].forEach(function(cote, idx){
+          var w = document.createElement('div');
+          w.className = 'theme-toile ' + cote;
+          w.innerHTML = toileSvg + '<div class="theme-fil" style="left:' + (idx ? 34 : 70) + 'px;animation-delay:' + (idx ? -4 : 0) + 's;">' + araignee + '</div>';
+          document.body.appendChild(w);
+        });
+      }
       // 3) Quelques flocons / étincelles très légers (désactivés si « réduire les animations »)
       if(t.flocons){
         for(var i = 0; i < 14; i++){
