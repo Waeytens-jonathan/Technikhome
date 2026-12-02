@@ -38,8 +38,10 @@
     if(!t || appliqué) return;
     appliqué = true;
     if(message) t = Object.assign({}, t, { msg: message });
+    // Pendant un événement, les bulles de mousse du site sont désactivées
+    window.THEME_ACTIF = true;
     // 1) Accents de couleur (les variables sont déjà utilisées par toutes les pages)
-    var css = ':root{--blue:' + t.blue + ' !important;--blue-light:' + t.light + ' !important;--orange:' + t.orange + ' !important;}'
+    var css = '#foam-canvas{display:none !important;}:root{--blue:' + t.blue + ' !important;--blue-light:' + t.light + ' !important;--orange:' + t.orange + ' !important;}'
       // Pastille de message, sous l'en-tête du site (suit sa position, disparaît quand on fait défiler la page)
       + '#theme-bandeau{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:95;width:max-content;max-width:min(92vw,620px);display:flex;align-items:center;gap:0.5rem;'
       + 'background:linear-gradient(135deg,' + t.bandeau + 'ee,' + t.bandeau + 'cc);color:#fff;font-size:0.74rem;letter-spacing:0.02em;padding:0.28rem 0.4rem 0.28rem 1rem;line-height:1.3;font-family:inherit;'

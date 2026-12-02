@@ -1560,11 +1560,12 @@ function spawnPop(x,y) {
   }
 }
 document.addEventListener('mousemove', e => {
+  if(window.THEME_ACTIF) return; // pas de bulles pendant un événement (Noël, Pâques…)
   dist += Math.hypot(e.clientX-lastX, e.clientY-lastY);
   lastX=e.clientX; lastY=e.clientY;
   if(dist>80){ dist=0; for(let i=0;i<2+Math.floor(Math.random()*3);i++) bubbles.push(makeSmall(e.clientX,e.clientY)); }
 });
-document.addEventListener('click', e => { bubbles.push(makeBig(e.clientX,e.clientY)); });
+document.addEventListener('click', e => { if(window.THEME_ACTIF) return; bubbles.push(makeBig(e.clientX,e.clientY)); });
 function drawBubble(ctx,b,alpha) {
   ctx.save(); ctx.globalAlpha=alpha;
   const g=ctx.createRadialGradient(b.x-b.r*.3,b.y-b.r*.35,b.r*.04,b.x,b.y,b.r);
