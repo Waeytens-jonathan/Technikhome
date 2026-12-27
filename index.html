@@ -46,6 +46,14 @@
 <div class="in sec" id="appareils">
   <h2>Quel appareil est en panne ?</h2>
   <p class="sub">Sélectionnez votre appareil pour voir les pannes courantes, le tarif et le délai.</p>
+  <div class="srch">
+    <label for="q">Vous ne savez pas dans quelle pièce se trouve votre appareil ?</label>
+    <div class="box">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Rechercher un appareil (lave-linge, four, console&hellip;)" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sres">
+      <div class="sres" id="sres" role="listbox" hidden></div>
+    </div>
+  </div>
   <div class="tabs" role="tablist" id="tabs">
     <button class="tab" role="tab" aria-selected="true" data-room="Cuisine">Cuisine</button>
     <button class="tab" role="tab" aria-selected="false" data-room="Buanderie">Buanderie</button>
@@ -283,6 +291,53 @@ function pick(i){
 }
 document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){room(t.dataset.room);pick(A.findIndex(function(a){return a.r===t.dataset.room}))}});
 room('Cuisine');pick(2);
+
+(function(){
+  var KW={hotte:'hotte aspirante extracteur',plaque:'plaque plaques cuisson table induction vitroceramique gaz',four:'four encastrable pyrolyse chaleur tournante',lv:'lave vaisselle lavevaisselle vaisselle',robot:'robot cuisine thermomix cookeo kitchenaid companion monsieur cuiseur multifonction',cafe:'cafe machine expresso espresso nespresso dolce gusto senseo delonghi krups broyeur',sl:'seche linge sechelinge sechoir secheuse',ll:'lave linge lavelinge machine laver lessive hublot',tv:'tele television tv ecran oled led lcd smart',console:'console jeux playstation ps4 ps5 xbox switch nintendo',manette:'manette joystick dualsense dualshock joy con',chat:'chat chaton minou'};
+  function norm(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-\u2019']/g,' ').replace(/\s+/g,' ').trim()}
+  var q=document.getElementById('q'),res=document.getElementById('sres'),act=-1,cur=[];
+  function close(){res.hidden=true;q.setAttribute('aria-expanded','false');act=-1}
+  function go(i){close();q.value='';pick(i);var ph=document.getElementById('photo');if(ph&&ph.getBoundingClientRect().top<0)ph.scrollIntoView({behavior:'smooth',block:'start'})}
+  function search(v){
+    var n=norm(v);if(!n)return[];
+    var words=n.split(' ');
+    var out=[];
+    A.forEach(function(a,i){
+      var hay=norm(a.n)+' '+(KW[a.id]||'');
+      var ok=words.every(function(w){return hay.split(' ').some(function(h){return h.indexOf(w)===0})||hay.indexOf(w)>-1&&w.length>2});
+      if(ok)out.push(i);
+    });
+    return out;
+  }
+  function render(){
+    var v=q.value;if(!norm(v)){close();return}
+    cur=search(v).slice(0,6);res.innerHTML='';act=-1;
+    if(cur.length){
+      cur.forEach(function(i,k){
+        var b=document.createElement('button');b.type='button';b.setAttribute('role','option');
+        b.innerHTML='<span>'+A[i].n+'</span><small>'+(A[i].r)+'</small>';
+        b.addEventListener('mousedown',function(e){e.preventDefault();go(i)});
+        res.appendChild(b);
+      });
+    }else{
+      var d=document.createElement('div');d.className='snone';
+      d.innerHTML='<strong>Aucun appareil trouvé</strong><p>Votre appareil n\u2019est peut-être pas dans notre liste. Contactez-nous pour savoir si nous le réparons.</p><a class="btn" href="/contact.html">Contactez-nous</a>';
+      res.appendChild(d);
+    }
+    res.hidden=false;q.setAttribute('aria-expanded','true');
+  }
+  function mark(){Array.prototype.forEach.call(res.querySelectorAll('button'),function(b,k){b.classList.toggle('act',k===act)})}
+  q.addEventListener('input',render);
+  q.addEventListener('focus',render);
+  q.addEventListener('blur',function(){setTimeout(close,150)});
+  q.addEventListener('keydown',function(e){
+    var n=cur.length&&!res.hidden?cur.length:0;
+    if(e.key==='ArrowDown'&&n){e.preventDefault();act=(act+1)%n;mark()}
+    else if(e.key==='ArrowUp'&&n){e.preventDefault();act=(act-1+n)%n;mark()}
+    else if(e.key==='Enter'){if(n){e.preventDefault();go(cur[act>=0?act:0])}}
+    else if(e.key==='Escape'){close()}
+  });
+})();
 
 (function(){
   function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
