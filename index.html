@@ -289,8 +289,10 @@ function pick(i){
   if(window.markRdvClosed)window.markRdvClosed(cta,!a.noRdv);
   document.getElementById('p-nr').hidden=!a.noRdv;
 }
-document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){room(t.dataset.room);pick(A.findIndex(function(a){return a.r===t.dataset.room}))}});
-room('Cuisine');pick(2);
+var DEF={Cuisine:'lv',Buanderie:'ll'};
+function defIdx(r){var i=A.findIndex(function(a){return a.r===r&&a.id===DEF[r]});return i>-1?i:A.findIndex(function(a){return a.r===r})}
+document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){room(t.dataset.room);pick(defIdx(t.dataset.room))}});
+room('Cuisine');pick(defIdx('Cuisine'));
 
 (function(){
   var KW={hotte:'hotte aspirante extracteur',plaque:'plaque plaques cuisson table induction vitroceramique gaz',four:'four encastrable pyrolyse chaleur tournante',lv:'lave vaisselle lavevaisselle vaisselle',robot:'robot cuisine thermomix cookeo kitchenaid companion monsieur cuiseur multifonction',cafe:'cafe machine expresso espresso nespresso dolce gusto senseo delonghi krups broyeur',sl:'seche linge sechelinge sechoir secheuse',ll:'lave linge lavelinge machine laver lessive hublot',tv:'tele television tv ecran oled led lcd smart',console:'console jeux playstation ps4 ps5 xbox switch nintendo',manette:'manette joystick dualsense dualshock joy con',chat:'chat chaton minou'};
