@@ -474,20 +474,11 @@ room('Cuisine');pick(defIdx('Cuisine'));
     el.innerHTML='<div class="elfsight-app-1d79210a-cbf4-4f75-8803-69800b8ad3f1" data-elfsight-app-lazy></div>';
     el.hidden=false;
     var sc=document.createElement('script');sc.src='https://elfsightcdn.com/platform.js';sc.async=true;document.body.appendChild(sc);
+    var l=document.createElement('p');l.style.cssText='text-align:center;margin-top:18px';l.innerHTML='<a class="btn" href="https://share.google/NxKqULgK5U0cRRcd4" target="_blank" rel="noopener">Voir tous les avis sur Google</a>';el.appendChild(l);
   }
+  // Avis : widget Elfsight (mis à jour automatiquement depuis Google)
+  fallbackElfsight();
   (window.siteConfig||Promise.resolve(null)).then(function(data){
-    var liste=[];
-    try{liste=data&&data.avis_liste?JSON.parse(data.avis_liste):[]}catch(e){liste=[]}
-    if(liste.length){
-      var note=parseFloat(data.avis_note_globale)||5.0;
-      document.getElementById('av-note').textContent=note.toFixed(1).replace('.',',');
-      document.getElementById('av-stars').textContent=stars(note);
-      document.getElementById('av-cards').innerHTML=liste.slice(0,6).map(function(a){
-        var nom=a.nom||'Client',n=parseInt(a.note)||5;
-        return '<article class="rv"><div class="rvh"><div class="av">'+esc(nom.trim().charAt(0).toUpperCase()||'?')+'</div><div><div class="rvn">'+esc(nom)+'</div><div class="rvd">'+esc(dateAvis(a))+'</div></div></div><div class="rvs" aria-label="'+n+' sur 5">'+stars(n)+'</div><p class="rvt">'+esc(a.texte||'')+'</p><div class="rvg"><b>G</b>Avis Google</div></article>';
-      }).join('');
-      document.getElementById('av-grid').hidden=false;
-    }else{fallbackElfsight()}
     if(data&&data.alerte_faux_avis_active&&data.alerte_faux_avis_texte){
       document.getElementById('alerte-faux-avis-texte').textContent=data.alerte_faux_avis_texte;
       document.getElementById('alerte-faux-avis').hidden=false;
