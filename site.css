@@ -278,3 +278,11 @@ header.site{grid-template-columns:auto 1fr}
 .snone .btn{padding:10px 20px}
 
 @media (max-width:600px){.in,.in.sec,.fqwrap,.fqend{padding-left:20px;padding-right:20px}.in.sec{padding-left:20px;padding-right:20px}}
+
+.row.brands{display:block}
+.row.brands>span{display:block;margin-bottom:8px}
+.row.brands .bl{display:flex;flex-wrap:wrap;gap:6px}
+.row.brands .bl i{font-style:normal;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:500}
+.row.brands .bl i.mo{background:transparent;border-style:dashed;color:#C9D2DE;font-weight:400}
+.row.brands .bn{margin:10px 0 0;font-size:13px;color:#B8C4D3}
+.row.brands .bn a{color:var(--orange);font-weight:600}
