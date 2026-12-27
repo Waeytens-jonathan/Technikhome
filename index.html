@@ -58,7 +58,7 @@
     <button class="tab" role="tab" aria-selected="true" data-room="Cuisine">Cuisine</button>
     <button class="tab" role="tab" aria-selected="false" data-room="Buanderie">Buanderie</button>
     <button class="tab" role="tab" aria-selected="false" data-room="Salon">Salon</button>
-    <button class="tab" role="tab" aria-selected="false" data-room="Autres">Autres appareils</button>
+    <button class="tab" role="tab" aria-selected="false" data-room="Autres">Petit électroménager (atelier)</button>
   </div>
   <div class="grid2">
     <div>
@@ -216,7 +216,7 @@ var A=[
  {id:'lv',r:'Cuisine',n:'Lave-vaisselle',poly:[[562,568],[711,592],[711,834],[557,786]],side:'top',pin:[635,705],
   p:['Fuites','Ne vidange plus','Bras de lavage bloqué','Ne lave plus'],
   plus:'De l\u2019eau au fond de la cuve vient souvent d\u2019un filtre bouché ou de la pompe de vidange.'},
- {id:'frigo',r:'Cuisine',n:'Réfrigérateur / congélateur',poly:[[2,258],[146,262],[148,912],[2,928]],side:'right',pin:[74,520],
+ {id:'frigo',r:'Cuisine',n:'Frigo / congélateur',poly:[[2,258],[146,262],[148,912],[2,928]],side:'right',pin:[74,520],
   p:['Ne refroidit plus','Givre ou glace en excès','Compresseur bruyant','Fuite d\u2019eau'],
   plus:'Un givre épais au fond du frigo vient souvent d\u2019un dégivrage défaillant. Je n\u2019interviens pas sur le circuit de gaz.'},
  {id:'robot',r:'Cuisine',n:'Robot de cuisine',poly:[[490,462],[505,452],[555,450],[572,462],[576,530],[560,545],[500,545],[488,532]],side:'top',pin:[532,500],
@@ -304,7 +304,7 @@ var A=[
   p:['Dort 20 h par jour','Ronronne sans raison apparente','Refuse de quitter son coussin'],
   plus:'Cet appareil n’est pas encore au catalogue. Mais il fonctionne très bien, merci.',
   tag:'Hors catalogue',lab:'On ne répare pas encore cet appareil',price:'Pas encore !',small:1,
-  rows:[['Garantie','9 vies'],['Entretien','Croquettes'],['Marques','Une seule']],cta:'Prendre rendez-vous pour un vrai appareil'}
+  rows:[['Garantie','9 vies'],['Autonomie','Dort 20 h par jour'],['Panne fréquente','Ronronne sans raison apparente'],['Mode veille','Refuse de quitter son coussin'],['Défaut connu','Pousse tout ce qui est au bord de la table'],['Réveil','3 h du matin, course dans le couloir'],['Entretien','Croquettes'],['Marques','Une seule']],cta:'Prendre rendez-vous pour un vrai appareil'}
 ];
 A.forEach(function(a){if(CAT[a.id]&&!('price' in a)){Object.defineProperty(a,'price',{get:function(){return eur(T[CAT[a.id]])},enumerable:true})}});
 var W=['Bosch','Siemens','Whirlpool','Samsung','LG','Beko','Candy','Hoover','Indesit','Electrolux','AEG','Miele','Brandt','Haier'];
@@ -386,7 +386,8 @@ function pick(i){
   A.forEach(function(x,k){var on=k===i;zones[k].classList.toggle('on',on);pins[k].classList.toggle('on',on);pins[k].textContent=on?'\u2713':'+';chips[k].setAttribute('aria-pressed',on);chips2[k].setAttribute('aria-pressed',on)});
   document.getElementById('p-room').textContent=a.tag||a.r;
   document.getElementById('p-name').textContent=a.n;
-  var rows=a.rows||[['Délai','Rapide'],['Lieu','Domicile ou atelier'],['Marques','Toutes']];
+  var pn=document.getElementById('p-name');pn.style.fontSize=a.n.length>22?'22px':'';pn.style.lineHeight='34px';pn.style.height='34px';pn.style.whiteSpace='nowrap';
+  var rows=a.rows||[['Délai','Rapide'],['Lieu',CAT[a.id]?'À domicile uniquement':'Domicile ou atelier'],['Marques','Toutes']];
   document.getElementById('p-lab').textContent=a.lab||((T.cuisson===T.lavage&&T.lavage===T.froid)?'Tarif unique, tous appareils':'Déplacement, diagnostic et main-d\u2019œuvre inclus');
   var pr=document.getElementById('p-price');pr.textContent=a.price||eur(T.cuisson);pr.className='price'+(a.small?' sm':'');
   document.getElementById('p-rows').innerHTML=rows.map(function(r){if(r[0]==='Marques'&&BR[a.id])return brandRow(a.id);return '<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');
