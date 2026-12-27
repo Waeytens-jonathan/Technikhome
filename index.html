@@ -65,6 +65,7 @@
       <div class="photo" id="photo"></div>
       <div class="list" id="list" aria-label="Choisir un appareil"></div>
     </div>
+    <div class="side">
     <div class="panel" aria-live="polite">
       <div class="pt">
         <span class="room" id="p-room"></span>
@@ -73,15 +74,19 @@
         <ul id="p-pannes"></ul>
         <div class="plus"><b>Bon à savoir</b><span id="p-plus"></span></div>
       </div>
-      <div class="spec">
-        <div class="lab" id="p-lab"></div>
-        <div class="price" id="p-price"></div>
-        <div id="p-rows"></div>
-        <div class="incl" id="p-incl"></div>
-        <a class="btn cta" id="p-cta" href="/rdv.html">Prendre rendez-vous</a>
-        <p class="nr" id="p-nr" hidden>Réparation en atelier uniquement : pas de rendez-vous à domicile pour cet appareil.</p>
-      </div>
     </div>
+    <div class="rl"><h4>Autres appareils de la pièce</h4><div class="list2" id="list2"></div></div>
+    </div>
+  </div>
+  <div class="spec wide" aria-live="polite">
+    <div class="sc sc1">
+      <div class="lab" id="p-lab"></div>
+      <div class="price" id="p-price"></div>
+      <a class="btn cta" id="p-cta" href="/rdv.html">Prendre rendez-vous</a>
+      <p class="nr" id="p-nr" hidden>Réparation en atelier uniquement : pas de rendez-vous à domicile pour cet appareil.</p>
+    </div>
+    <div class="sc sc2"><div id="p-rows"></div></div>
+    <div class="sc sc3"><div class="incl" id="p-incl"></div></div>
   </div>
   <div class="other">
     <div class="oi" aria-hidden="true">?</div>
@@ -336,7 +341,7 @@ function brandRow(id){
   var h='<div class="row brands"><span>Marques</span><div class="bl">'+BR[id].map(function(b){return '<i>'+b+'</i>'}).join('')+(MORE[id]?'<i class="mo">et autres</i>':'')+'</div><p class="bn">Votre marque n\u2019est pas listée ? <a href="/contact.html">Contactez-nous</a>.</p></div>';
   return h;
 }
-var NS='http://www.w3.org/2000/svg',photo=document.getElementById('photo'),list=document.getElementById('list'),rms={},zones={},pins={},chips={};
+var NS='http://www.w3.org/2000/svg',photo=document.getElementById('photo'),list=document.getElementById('list'),rms={},zones={},pins={},chips={},chips2={},list2=document.getElementById('list2');
 Object.keys(R).forEach(function(k){
   var d=R[k],box=document.createElement('div');box.className='rm';box.hidden=true;
   if(d.max)box.style.maxWidth=d.max+'px';
@@ -357,8 +362,8 @@ A.forEach(function(a,i){
   m.box.appendChild(pin);pins[i]=pin;
   function show(){
     var t=m.tip,cw=m.box.clientWidth,ch=m.box.clientHeight,sx=cw/d.w,sy=ch/d.h,px=a.pin[0]*sx,py=a.pin[1]*sy,g=24,tw=240;
-    t.innerHTML='<i class="ar"></i><b>'+a.n+'</b>'+a.plus;t.className='tip show '+a.side;
-    var th=t.offsetHeight,L,T,ar=t.firstChild;
+    t.innerHTML='<i class="ar"></i><b>'+a.n+'</b>';t.className='tip show '+a.side;
+    tw=t.offsetWidth;var th=t.offsetHeight,L,T,ar=t.firstChild;
     if(a.side==='top'||a.side==='bottom'){L=px-tw/2;T=a.side==='top'?py-g-th:py+g}
     else{T=py-th/2;L=a.side==='right'?px+g:px-g-tw}
     L=Math.max(8,Math.min(cw-tw-8,L));T=Math.max(8,Math.min(ch-th-8,T));
@@ -372,17 +377,18 @@ A.forEach(function(a,i){
   pg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i)}});
   var c=document.createElement('button');c.className='chip';c.type='button';c.textContent=a.n;c.setAttribute('aria-pressed','false');
   c.onclick=function(){pick(i)};list.appendChild(c);chips[i]=c;
+  var c2=c.cloneNode(true);c2.onclick=function(){pick(i)};list2.appendChild(c2);chips2[i]=c2;
 });
 var curRoom='Cuisine';
 function room(r){
   curRoom=r;
   document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.room===r)});
   Object.keys(rms).forEach(function(k){rms[k].box.hidden=(k!==r)});
-  A.forEach(function(a,i){chips[i].style.display=(a.r===r)?'':'none'});
+  A.forEach(function(a,i){chips[i].style.display=(a.r===r)?'':'none';chips2[i].style.display=(a.r===r)?'':'none'});
 }
 function pick(i){
   var a=A[i];if(a.r!==curRoom)room(a.r);
-  A.forEach(function(x,k){var on=k===i;zones[k].classList.toggle('on',on);pins[k].classList.toggle('on',on);pins[k].textContent=on?'\u2713':'+';chips[k].setAttribute('aria-pressed',on)});
+  A.forEach(function(x,k){var on=k===i;zones[k].classList.toggle('on',on);pins[k].classList.toggle('on',on);pins[k].textContent=on?'\u2713':'+';chips[k].setAttribute('aria-pressed',on);chips2[k].setAttribute('aria-pressed',on)});
   document.getElementById('p-room').textContent=a.tag||a.r;
   document.getElementById('p-name').textContent=a.n;
   document.getElementById('p-pannes').innerHTML=a.p.map(function(t){return '<li>'+t+'</li>'}).join('');
