@@ -329,3 +329,16 @@ header.site{grid-template-columns:auto 1fr}
 .rl h4{margin:0 0 10px;font-size:14px;color:var(--mut);font-weight:600}
 .list2{display:flex;flex-wrap:wrap;gap:8px}
 @media (max-width:860px){.rl{display:none}#list{display:flex}}
+
+/* Carte de droite : même hauteur que la photo */
+.grid2{align-items:stretch}
+.side{display:block;position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 30px rgba(13,27,42,.10);min-height:0}
+.side .sin{position:absolute;inset:0;overflow:auto;padding:28px 30px}
+.side h3{margin:2px 0 0;font-size:30px;color:var(--navy);line-height:1.15}
+.side .rl{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.side .rl h4{margin:0 0 12px;font-size:14px;color:var(--mut);font-weight:600}
+@media (max-width:860px){.side{box-shadow:0 12px 30px rgba(13,27,42,.10)}.side .sin{position:static;overflow:visible;padding:22px}}
+.side .sin{padding:22px 26px}
+.side .rl{margin-top:16px;padding-top:14px}
+.side .list2{gap:7px}
+.side .list2 .chip,.side .list2 button,.side .list2 li{padding:7px 14px;font-size:14px}

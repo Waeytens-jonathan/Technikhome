@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261227c">
+<link rel="stylesheet" href="site.css?v=20261227d">
 </head>
 <body>
 <div class="topbanner" id="banniere-fermeture"><span id="banniere-fermeture-texte"></span></div>
@@ -66,16 +66,11 @@
       <div class="list" id="list" aria-label="Choisir un appareil"></div>
     </div>
     <div class="side">
-    <div class="panel" aria-live="polite">
-      <div class="pt">
+      <div class="sin">
         <span class="room" id="p-room"></span>
         <h3 id="p-name"></h3>
-        <h4>Pannes courantes</h4>
-        <ul id="p-pannes"></ul>
-        <div class="plus"><b>Bon à savoir</b><span id="p-plus"></span></div>
+        <div class="rl"><h4>Appareils de la pièce</h4><div class="list2" id="list2"></div></div>
       </div>
-    </div>
-    <div class="rl"><h4>Autres appareils de la pièce</h4><div class="list2" id="list2"></div></div>
     </div>
   </div>
   <div class="spec wide" aria-live="polite">
@@ -391,8 +386,6 @@ function pick(i){
   A.forEach(function(x,k){var on=k===i;zones[k].classList.toggle('on',on);pins[k].classList.toggle('on',on);pins[k].textContent=on?'\u2713':'+';chips[k].setAttribute('aria-pressed',on);chips2[k].setAttribute('aria-pressed',on)});
   document.getElementById('p-room').textContent=a.tag||a.r;
   document.getElementById('p-name').textContent=a.n;
-  document.getElementById('p-pannes').innerHTML=a.p.map(function(t){return '<li>'+t+'</li>'}).join('');
-  document.getElementById('p-plus').textContent=a.plus;
   var rows=a.rows||[['Délai','Rapide'],['Lieu','Domicile ou atelier'],['Marques','Toutes']];
   document.getElementById('p-lab').textContent=a.lab||((T.cuisson===T.lavage&&T.lavage===T.froid)?'Tarif unique, tous appareils':'Déplacement, diagnostic et main-d\u2019œuvre inclus');
   var pr=document.getElementById('p-price');pr.textContent=a.price||eur(T.cuisson);pr.className='price'+(a.small?' sm':'');
