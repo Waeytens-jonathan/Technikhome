@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /reponse-devis.html
+Disallow: /gaming.html
+
+Sitemap: https://www.technikhome.fr/sitemap.xml
