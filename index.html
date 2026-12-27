@@ -58,6 +58,7 @@
     <button class="tab" role="tab" aria-selected="true" data-room="Cuisine">Cuisine</button>
     <button class="tab" role="tab" aria-selected="false" data-room="Buanderie">Buanderie</button>
     <button class="tab" role="tab" aria-selected="false" data-room="Salon">Salon</button>
+    <button class="tab" role="tab" aria-selected="false" data-room="Autres">Autres appareils</button>
   </div>
   <div class="grid2">
     <div>
@@ -196,6 +197,7 @@
 var R={
  Cuisine:{img:'img/cuisine.jpg',w:1024,h:1024,alt:'Cuisine équipée : réfrigérateur, hotte, plaque de cuisson, four, lave-vaisselle, robot de cuisine et machine à café'},
  Buanderie:{img:'img/buanderie.jpg',w:720,h:1000,alt:'Buanderie : sèche-linge posé sur un lave-linge',max:500},
+ Autres:{img:'img/autres.jpg',w:1152,h:864,alt:'Petits appareils : gaufrier, grille-pain, bouilloire, cafetière, centrale vapeur, friteuse à air, aspirateurs et robot aspirateur'},
  Salon:{img:'img/salon.jpg',w:1254,h:1254,alt:'Salon : téléviseur mural, console de jeux, manette et chat'}
 };
 var T={cuisson:70,lavage:70,froid:70,dep2:25};
@@ -248,6 +250,51 @@ var A=[
   plus:'Stick qui dérive : une panne courante, ça se répare. En atelier uniquement.',
   lab:'Diagnostic, déduit de la réparation si elle est faite',price:'35 €',
   rows:[['Lieu','Atelier uniquement'],['Délai','Rapide'],['Marques','Toutes']],noRdv:1},
+ {id:'gauf',r:'Autres',n:'Gaufrier, grill et plancha',poly:[[285,266],[308,258],[412,262],[432,278],[432,322],[285,322]],side:'top',pin:[358,292],
+  p:['Ne chauffe plus','Thermostat ou voyant en panne','Plaques ou charnière abîmées','Cordon endommagé'],
+  plus:'Réparation en atelier uniquement. Diagnostic à 35 €, déduit si la réparation est faite.',
+  lab:'Diagnostic, déduit de la réparation si elle est faite',price:'35 €',
+  rows:[['Lieu','Atelier uniquement'],['Délai','Rapide'],['Marques','Toutes']],noRdv:1},
+ {id:'toast',r:'Autres',n:'Grille-pain',poly:[[456,262],[480,252],[520,252],[541,262],[541,322],[456,322]],side:'top',pin:[498,290],
+  p:['Ne chauffe plus','Le poussoir ne reste pas enclenché','Résistance cassée','Odeur de brûlé'],
+  plus:'Réparation en atelier uniquement. Diagnostic à 35 €, déduit si la réparation est faite.',
+  lab:'Diagnostic, déduit de la réparation si elle est faite',price:'35 €',
+  rows:[['Lieu','Atelier uniquement'],['Délai','Rapide'],['Marques','Toutes']],noRdv:1},
+ {id:'boui',r:'Autres',n:'Bouilloire',poly:[[597,264],[612,247],[650,247],[663,256],[672,300],[670,322],[600,322]],side:'top',pin:[634,292],
+  p:['Ne chauffe plus','Ne s\u2019arrête plus ou se coupe trop tôt','Fuite','Socle ou interrupteur en panne'],
+  plus:'Réparation en atelier uniquement. Diagnostic à 35 €, déduit si la réparation est faite.',
+  lab:'Diagnostic, déduit de la réparation si elle est faite',price:'35 €',
+  rows:[['Lieu','Atelier uniquement'],['Délai','Rapide'],['Marques','Toutes']],noRdv:1},
+ {id:'cafet',r:'Autres',n:'Machine à café traditionnelle',poly:[[316,394],[386,392],[392,420],[392,500],[322,508],[316,500]],side:'right',pin:[354,450],
+  p:['Ne chauffe plus l\u2019eau','Fuite','L\u2019eau ne passe plus','Plaque chauffante en panne'],
+  plus:'Réparation en atelier uniquement. Diagnostic à 35 €, déduit si la réparation est faite.',
+  lab:'Diagnostic, déduit de la réparation si elle est faite',price:'35 €',
+  rows:[['Lieu','Atelier uniquement'],['Délai','Rapide'],['Marques','Toutes']],noRdv:1},
+ {id:'cent',r:'Autres',n:'Centrale vapeur',poly:[[582,450],[610,428],[660,426],[690,446],[690,500],[640,508],[585,506]],side:'bottom',pin:[636,470],
+  p:['Pas de vapeur','Fuite d\u2019eau ou de vapeur','Ne chauffe plus','Pompe ou électrovanne en panne'],
+  plus:'Réparation en atelier uniquement. Diagnostic à 35 €, déduit si la réparation est faite.',
+  lab:'Diagnostic, déduit de la réparation si elle est faite',price:'35 €',
+  rows:[['Lieu','Atelier uniquement'],['Délai','Rapide'],['Marques','Toutes']],noRdv:1},
+ {id:'fry',r:'Autres',n:'Air fryer',poly:[[727,412],[790,404],[820,410],[823,498],[790,508],[735,508],[727,498]],side:'bottom',pin:[775,458],
+  p:['Ne chauffe plus','Ventilateur bloqué ou bruyant','Minuterie ou commande en panne','Odeur de brûlé ou fumée'],
+  plus:'Réparation en atelier uniquement. Diagnostic à 35 €, déduit si la réparation est faite.',
+  lab:'Diagnostic, déduit de la réparation si elle est faite',price:'35 €',
+  rows:[['Lieu','Atelier uniquement'],['Délai','Rapide'],['Marques','Toutes']],noRdv:1},
+ {id:'asp1',r:'Autres',n:'Aspirateur balai et traîneau',poly:[[186,392],[212,395],[213,470],[210,590],[208,675],[212,740],[225,790],[222,815],[113,815],[116,788],[160,775],[162,680],[168,590],[184,470]],side:'right',pin:[190,560],
+  p:['Perte d\u2019aspiration','Ne démarre plus','Batterie qui ne tient plus','Brosse bloquée'],
+  plus:'Réparation en atelier uniquement. Diagnostic à 35 €, déduit si la réparation est faite.',
+  lab:'Diagnostic, déduit de la réparation si elle est faite',price:'35 €',
+  rows:[['Lieu','Atelier uniquement'],['Délai','Rapide'],['Marques','Toutes']],noRdv:1},
+ {id:'asp2',r:'Autres',n:'Aspirateur balai sans fil',poly:[[952,262],[1018,262],[1028,325],[1008,420],[1000,640],[1047,688],[1046,718],[946,718],[945,692],[975,660],[982,430],[964,440],[952,400]],side:'left',pin:[992,540],
+  p:['Batterie qui ne tient plus','Perte de puissance','Ne démarre plus','Brosse ou moteur de brosse bloqué'],
+  plus:'Réparation en atelier uniquement. Diagnostic à 35 €, déduit si la réparation est faite.',
+  lab:'Diagnostic, déduit de la réparation si elle est faite',price:'35 €',
+  rows:[['Lieu','Atelier uniquement'],['Délai','Rapide'],['Marques','Toutes']],noRdv:1},
+ {id:'rob',r:'Autres',n:'Robot aspirateur',poly:[[955,772],[985,746],[1040,740],[1080,765],[1095,810],[1060,835],[975,832],[955,806]],side:'left',pin:[1025,792],
+  p:['Ne charge plus','Se bloque ou ne se déplace plus','Brosse ou roues bloquées','Erreur de capteur'],
+  plus:'Réparation en atelier uniquement. Diagnostic à 35 €, déduit si la réparation est faite.',
+  lab:'Diagnostic, déduit de la réparation si elle est faite',price:'35 €',
+  rows:[['Lieu','Atelier uniquement'],['Délai','Rapide'],['Marques','Toutes']],noRdv:1},
  {id:'chat',r:'Salon',n:'Le chat',poly:[[822,1088],[838,1050],[885,1030],[950,1027],[1008,1034],[1040,1068],[1043,1108],[1002,1138],[932,1150],[868,1148],[832,1126]],side:'top',pin:[933,1090],
   p:['Dort 20 h par jour','Ronronne sans raison apparente','Refuse de quitter son coussin'],
   plus:'Cet appareil n’est pas encore au catalogue. Mais il fonctionne très bien, merci.',
@@ -265,6 +312,12 @@ var BR={sl:W,ll:W,lv:W,four:F,plaque:C,hotte:['Elica','Falmec','Bosch','Siemens'
  console:['PlayStation (Sony)','Xbox (Microsoft)','Nintendo','Steam Deck'],manette:['PlayStation (Sony)','Xbox (Microsoft)','Nintendo','Steam Deck'],
  tv:['Samsung','LG','Sony','Philips','Panasonic','Hisense','TCL','Thomson','Toshiba']};
 var MORE={sl:1,ll:1,lv:1,four:1,plaque:1,hotte:1,frigo:1,robot:1,cafe:1,tv:1};
+BR.gauf=['Tefal','Moulinex','Krups','Lagrange','Princess','Severin','Riviera & Bar'];BR.toast=['Philips','Moulinex','Tefal','Krups','Kenwood','Russell Hobbs','Smeg','Bosch','Severin'];
+BR.boui=['Moulinex','Tefal','Krups','Philips','Kenwood','Russell Hobbs','Smeg','Bosch','Braun'];BR.cafet=['Philips','Moulinex','Krups','De\u2019Longhi','Bosch','Braun','Melitta','Siemens','Tefal'];
+BR.cent=['Calor','Tefal','Rowenta','Philips','Braun','Laurastar','Black+Decker'];BR.fry=['Philips','Tefal','Moulinex','Ninja','Cosori','Princess','Russell Hobbs','Instant'];
+BR.asp1=['Dyson','Rowenta','Samsung','Bosch','Philips','Miele','Electrolux','Hoover','Tefal','Shark','Black+Decker','Kärcher'];BR.asp2=BR.asp1;
+BR.rob=['iRobot (Roomba)','Roborock','Rowenta','Dreame','Ecovacs','Xiaomi','Samsung','Philips','Shark','Dyson'];
+['gauf','toast','boui','cafet','cent','fry','asp1','asp2','rob'].forEach(function(k){MORE[k]=1});
 function inclHtml(a){
   var L=[];
   if(a.id==='chat')return '';
@@ -339,7 +392,7 @@ function pick(i){
   if(window.markRdvClosed)window.markRdvClosed(cta,!a.noRdv);
   document.getElementById('p-nr').hidden=!a.noRdv;
 }
-var DEF={Cuisine:'lv',Buanderie:'ll'};
+var DEF={Cuisine:'lv',Buanderie:'ll',Autres:'gauf'};
 function defIdx(r){var i=A.findIndex(function(a){return a.r===r&&a.id===DEF[r]});return i>-1?i:A.findIndex(function(a){return a.r===r})}
 document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){room(t.dataset.room);pick(defIdx(t.dataset.room))}});
 room('Cuisine');pick(defIdx('Cuisine'));
@@ -352,7 +405,7 @@ room('Cuisine');pick(defIdx('Cuisine'));
 
 
 (function(){
-  var KW={hotte:'hotte aspirante extracteur',frigo:'frigo refrigerateur congelateur congelo combine frigidaire',plaque:'plaque plaques cuisson table induction vitroceramique gaz',four:'four encastrable pyrolyse chaleur tournante micro ondes microondes micro-ondes combine',lv:'lave vaisselle lavevaisselle vaisselle',robot:'robot cuisine thermomix cookeo kitchenaid companion monsieur cuiseur multifonction',cafe:'cafe machine expresso espresso nespresso dolce gusto senseo delonghi krups broyeur',sl:'seche linge sechelinge sechoir secheuse',ll:'lave linge lavelinge machine laver lessive hublot',tv:'tele television tv ecran oled led lcd smart',console:'console jeux playstation ps4 ps5 xbox switch nintendo',manette:'manette joystick dualsense dualshock joy con',chat:'chat chaton minou'};
+  var KW={hotte:'hotte aspirante extracteur',frigo:'frigo refrigerateur congelateur congelo combine frigidaire',plaque:'plaque plaques cuisson table induction vitroceramique gaz',four:'four encastrable pyrolyse chaleur tournante micro ondes microondes micro-ondes combine',lv:'lave vaisselle lavevaisselle vaisselle',robot:'robot cuisine thermomix cookeo kitchenaid companion monsieur cuiseur multifonction',cafe:'cafe machine expresso espresso nespresso dolce gusto senseo delonghi krups broyeur',sl:'seche linge sechelinge sechoir secheuse',ll:'lave linge lavelinge machine laver lessive hublot',tv:'tele television tv ecran oled led lcd smart',console:'console jeux playstation ps4 ps5 xbox switch nintendo',manette:'manette joystick dualsense dualshock joy con',chat:'chat chaton minou',gauf:'gaufrier gaufre grill plancha raclette crepiere',toast:'grille pain grillepain toaster',boui:'bouilloire',cafet:'cafe machine traditionnelle filtre cafetiere',cent:'centrale vapeur fer repasser repassage',fry:'air fryer friteuse sans huile airfryer',asp1:'aspirateur balai traineau',asp2:'aspirateur balai sans fil dyson',rob:'robot aspirateur roomba roborock'};
   function norm(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-\u2019']/g,' ').replace(/\s+/g,' ').trim()}
   var q=document.getElementById('q'),res=document.getElementById('sres'),act=-1,cur=[];
   function close(){res.hidden=true;q.setAttribute('aria-expanded','false');act=-1}
