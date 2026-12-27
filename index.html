@@ -270,6 +270,11 @@ var A=[
   plus:'Réparation en atelier uniquement. Diagnostic à 35 €, déduit si la réparation est faite.',
   lab:'Diagnostic, déduit de la réparation si elle est faite',price:'35 €',
   rows:[['Lieu','Atelier uniquement'],['Délai','Rapide'],['Marques','Toutes']],noRdv:1},
+ {id:'mixer',r:'Autres',n:'Robot mixeur et hachoir',poly:[[462,372],[512,370],[520,396],[522,470],[522,495],[505,508],[455,508],[450,495],[452,430],[462,400]],side:'bottom',pin:[486,445],
+  p:['Moteur qui ne démarre plus','Lame ou bol bloqué','Fuite sous le bol','Vitesses ou commande en panne'],
+  plus:'Réparation en atelier uniquement. Diagnostic à 35 €, déduit si la réparation est faite.',
+  lab:'Diagnostic, déduit de la réparation si elle est faite',price:'35 €',
+  rows:[['Lieu','Atelier uniquement'],['Délai','Rapide'],['Marques','Toutes']],noRdv:1},
  {id:'cent',r:'Autres',n:'Centrale vapeur',poly:[[582,450],[610,428],[660,426],[690,446],[690,500],[640,508],[585,506]],side:'bottom',pin:[636,470],
   p:['Pas de vapeur','Fuite d\u2019eau ou de vapeur','Ne chauffe plus','Pompe ou électrovanne en panne'],
   plus:'Réparation en atelier uniquement. Diagnostic à 35 €, déduit si la réparation est faite.',
@@ -314,6 +319,7 @@ var BR={sl:W,ll:W,lv:W,four:F,plaque:C,hotte:['Elica','Falmec','Bosch','Siemens'
 var MORE={sl:1,ll:1,lv:1,four:1,plaque:1,hotte:1,frigo:1,robot:1,cafe:1,tv:1};
 BR.gauf=['Tefal','Moulinex','Krups','Lagrange','Princess','Severin','Riviera & Bar'];BR.toast=['Philips','Moulinex','Tefal','Krups','Kenwood','Russell Hobbs','Smeg','Bosch','Severin'];
 BR.boui=['Moulinex','Tefal','Krups','Philips','Kenwood','Russell Hobbs','Smeg','Bosch','Braun'];BR.cafet=['Philips','Moulinex','Krups','De\u2019Longhi','Bosch','Braun','Melitta','Siemens','Tefal'];
+BR.mixer=['Moulinex','Magimix','Kenwood','KitchenAid','Bosch','Philips','Tefal','Cuisinart','Braun'];MORE.mixer=1;
 BR.cent=['Calor','Tefal','Rowenta','Philips','Braun','Laurastar','Black+Decker'];BR.fry=['Philips','Tefal','Moulinex','Ninja','Cosori','Princess','Russell Hobbs','Instant'];
 BR.asp1=['Dyson','Rowenta','Samsung','Bosch','Philips','Miele','Electrolux','Hoover','Tefal','Shark','Black+Decker','Kärcher'];BR.asp2=BR.asp1;
 BR.rob=['iRobot (Roomba)','Roborock','Rowenta','Dreame','Ecovacs','Xiaomi','Samsung','Philips','Shark','Dyson'];
@@ -405,7 +411,7 @@ room('Cuisine');pick(defIdx('Cuisine'));
 
 
 (function(){
-  var KW={hotte:'hotte aspirante extracteur',frigo:'frigo refrigerateur congelateur congelo combine frigidaire',plaque:'plaque plaques cuisson table induction vitroceramique gaz',four:'four encastrable pyrolyse chaleur tournante micro ondes microondes micro-ondes combine',lv:'lave vaisselle lavevaisselle vaisselle',robot:'robot cuisine thermomix cookeo kitchenaid companion monsieur cuiseur multifonction',cafe:'cafe machine expresso espresso nespresso dolce gusto senseo delonghi krups broyeur',sl:'seche linge sechelinge sechoir secheuse',ll:'lave linge lavelinge machine laver lessive hublot',tv:'tele television tv ecran oled led lcd smart',console:'console jeux playstation ps4 ps5 xbox switch nintendo',manette:'manette joystick dualsense dualshock joy con',chat:'chat chaton minou',gauf:'gaufrier gaufre grill plancha raclette crepiere',toast:'grille pain grillepain toaster',boui:'bouilloire',cafet:'cafe machine traditionnelle filtre cafetiere',cent:'centrale vapeur fer repasser repassage',fry:'air fryer friteuse sans huile airfryer',asp1:'aspirateur balai traineau',asp2:'aspirateur balai sans fil dyson',rob:'robot aspirateur roomba roborock'};
+  var KW={hotte:'hotte aspirante extracteur',frigo:'frigo refrigerateur congelateur congelo combine frigidaire',plaque:'plaque plaques cuisson table induction vitroceramique gaz',four:'four encastrable pyrolyse chaleur tournante micro ondes microondes micro-ondes combine',lv:'lave vaisselle lavevaisselle vaisselle',robot:'robot cuisine thermomix cookeo kitchenaid companion monsieur cuiseur multifonction',cafe:'cafe machine expresso espresso nespresso dolce gusto senseo delonghi krups broyeur',sl:'seche linge sechelinge sechoir secheuse',ll:'lave linge lavelinge machine laver lessive hublot',tv:'tele television tv ecran oled led lcd smart',console:'console jeux playstation ps4 ps5 xbox switch nintendo',manette:'manette joystick dualsense dualshock joy con',chat:'chat chaton minou',gauf:'gaufrier gaufre grill plancha raclette crepiere',toast:'grille pain grillepain toaster',boui:'bouilloire',cafet:'cafe machine traditionnelle filtre cafetiere',mixer:'robot mixeur blender hachoir multifonction cuisine',cent:'centrale vapeur fer repasser repassage',fry:'air fryer friteuse sans huile airfryer',asp1:'aspirateur balai traineau',asp2:'aspirateur balai sans fil dyson',rob:'robot aspirateur roomba roborock'};
   function norm(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-\u2019']/g,' ').replace(/\s+/g,' ').trim()}
   var q=document.getElementById('q'),res=document.getElementById('sres'),act=-1,cur=[];
   function close(){res.hidden=true;q.setAttribute('aria-expanded','false');act=-1}
