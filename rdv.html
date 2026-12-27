@@ -545,6 +545,10 @@ async function loadAgendaConfig(){
       quotaAMSam:    data.quota_am_sam   ?? 2,
       joursBlockes:  data.jours_bloques  || []
     };
+    // Les dates de la bannière de fermeture bloquent aussi le calendrier (jours ouverts hors période restent réservables)
+    if(data.banniere_active && (data.banniere_date_debut || data.banniere_date_fin)){
+      agendaCfg.joursBlockes = agendaCfg.joursBlockes.concat([{ debut: data.banniere_date_debut || '0000-01-01', fin: data.banniere_date_fin || '9999-12-31' }]);
+    }
   }catch(e){
     console.error('Erreur chargement config agenda :', e);
   }

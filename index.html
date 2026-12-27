@@ -1450,12 +1450,15 @@ window.addEventListener('resize', fixHeroPadding);
         if(debut && fin)      msg += ' — Fermé du ' + fmt(debut) + ' au ' + fmt(fin);
         else if(fin)          msg += ' — Retour le ' + fmt(fin);
         else if(debut)        msg += ' — Fermé à partir du ' + fmt(debut);
+        if(fin) msg += ' · RDV possibles sur les jours ouverts';
         texte.textContent = msg;
         banniere.style.display = 'block';
         if(typeof fixHeroPadding === 'function') fixHeroPadding();
       }
 
-      if(closedNow){
+      // Fermeture avec date de retour : le client peut réserver sur les jours ouverts (le calendrier grise les jours fermés).
+      // Sans date de fin, on ne sait pas quand on rouvre : prise de RDV bloquée.
+      if(closedNow && !fin){
         const closedMsg = 'La prise de RDV est momentanément indisponible : ' + (texte ? texte.textContent : 'nous sommes fermés') + '.';
         document.querySelectorAll('a[href="/rdv.html"], a[href="rdv.html"]').forEach(a => {
           a.setAttribute('data-rdv-closed', 'true');
