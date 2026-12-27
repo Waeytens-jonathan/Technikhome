@@ -178,6 +178,9 @@ var R={
  Buanderie:{img:'img/buanderie.jpg',w:720,h:1000,alt:'Buanderie : sèche-linge posé sur un lave-linge',max:500},
  Salon:{img:'img/salon.jpg',w:1254,h:1254,alt:'Salon : téléviseur mural, console de jeux, manette et chat'}
 };
+var T={cuisson:70,lavage:70,froid:70};
+function eur(n){return n+' €'}
+var CAT={hotte:'cuisson',plaque:'cuisson',four:'cuisson',lv:'lavage',sl:'lavage',ll:'lavage',frigo:'froid'};
 var A=[
  {id:'hotte',r:'Cuisine',n:'Hotte aspirante',poly:[[214,68],[306,71],[306,294],[404,344],[404,354],[218,353]],side:'right',pin:[262,200],
   p:['Aspiration faible','Moteur qui ne démarre plus','Éclairage en panne','Bruit anormal'],
@@ -212,9 +215,9 @@ var A=[
   plus:'Le code défaut affiché sur l\u2019écran aide à cibler la panne : notez-le avant de m\u2019appeler.'},
  {id:'tv',r:'Salon',n:'Téléviseur',poly:[[395,88],[979,92],[978,438],[397,406]],side:'bottom',pin:[688,250],
   p:['Pas d\u2019image','Pas de son','Ne s\u2019allume plus','Alimentation ou carte électronique'],
-  plus:'Jusqu’à 55 pouces (139 cm) : en atelier, diagnostic à 35 €. Au-delà : à domicile, diagnostic à 70 €.',
-  lab:'Diagnostic, déduit de la réparation si elle est faite',price:'35 € ou 70 €',small:1,
-  rows:[['En atelier, jusqu’à 55 pouces (139 cm)','35 €'],['À domicile, au-delà de 55 pouces','70 €'],['Délai','Rapide'],['Marques','Toutes']]},
+  get plus(){return 'Jusqu’à 55 pouces (139 cm) : en atelier, diagnostic à 35 €. Au-delà : à domicile, diagnostic à '+eur(T.cuisson)+'.'},
+  lab:'Diagnostic, déduit de la réparation si elle est faite',get price(){return '35 € ou '+eur(T.cuisson)},small:1,
+  get rows(){return [['En atelier, jusqu’à 55 pouces (139 cm)','35 €'],['À domicile, au-delà de 55 pouces',eur(T.cuisson)],['Délai','Rapide'],['Marques','Toutes']]}},
  {id:'console',r:'Salon',n:'Console de jeux',poly:[[1070,345],[1170,340],[1178,585],[1160,598],[1075,596],[1062,585]],side:'left',pin:[1122,470],
   p:['Ne s\u2019allume plus','Pas d\u2019image (HDMI)','Surchauffe','Lecteur de disque'],
   plus:'Réparation en atelier uniquement. Diagnostic à 35 €, déduit si la réparation est faite.',
@@ -231,6 +234,7 @@ var A=[
   tag:'Hors catalogue',lab:'On ne répare pas encore cet appareil',price:'Pas encore !',small:1,
   rows:[['Garantie','9 vies'],['Entretien','Croquettes'],['Marques','Une seule']],cta:'Prendre rendez-vous pour un vrai appareil'}
 ];
+A.forEach(function(a){if(CAT[a.id]&&!('price' in a)){Object.defineProperty(a,'price',{get:function(){return eur(T[CAT[a.id]])},enumerable:true})}});
 var W=['Bosch','Siemens','Whirlpool','Samsung','LG','Beko','Candy','Hoover','Indesit','Electrolux','AEG','Miele','Brandt','Haier'];
 var C=['Bosch','Siemens','Whirlpool','Samsung','Electrolux','AEG','Miele','Brandt','De Dietrich','Sauter','Smeg','Neff','Candy','Beko'];
 var BR={sl:W,ll:W,lv:W,four:C,plaque:C,hotte:['Elica','Falmec','Bosch','Siemens','Electrolux','Whirlpool','Brandt','Sauter','Faure','Smeg'],
@@ -296,8 +300,8 @@ function pick(i){
   document.getElementById('p-pannes').innerHTML=a.p.map(function(t){return '<li>'+t+'</li>'}).join('');
   document.getElementById('p-plus').textContent=a.plus;
   var rows=a.rows||[['Délai','Rapide'],['Lieu','Domicile ou atelier'],['Marques','Toutes']];
-  document.getElementById('p-lab').textContent=a.lab||'Tarif unique, tous appareils';
-  var pr=document.getElementById('p-price');pr.textContent=a.price||'70 €';pr.className='price'+(a.small?' sm':'');
+  document.getElementById('p-lab').textContent=a.lab||((T.cuisson===T.lavage&&T.lavage===T.froid)?'Tarif unique, tous appareils':'Déplacement, diagnostic et main-d\u2019œuvre inclus');
+  var pr=document.getElementById('p-price');pr.textContent=a.price||eur(T.cuisson);pr.className='price'+(a.small?' sm':'');
   document.getElementById('p-rows').innerHTML=rows.map(function(r){if(r[0]==='Marques'&&BR[a.id])return brandRow(a.id);return '<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');
   var cta=document.getElementById('p-cta');
   cta.textContent=a.noRdv?'Nous contacter':(a.cta||('Prendre rendez-vous : '+a.n.toLowerCase()));
@@ -309,6 +313,13 @@ var DEF={Cuisine:'lv',Buanderie:'ll'};
 function defIdx(r){var i=A.findIndex(function(a){return a.r===r&&a.id===DEF[r]});return i>-1?i:A.findIndex(function(a){return a.r===r})}
 document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){room(t.dataset.room);pick(defIdx(t.dataset.room))}});
 room('Cuisine');pick(defIdx('Cuisine'));
+(window.siteConfig||Promise.resolve(null)).then(function(c){
+  if(!c)return;
+  var ch=false;
+  [['cuisson','tarif_cuisson'],['lavage','tarif_lavage'],['froid','tarif_froid']].forEach(function(k){var v=Number(c[k[1]]);if(c[k[1]]!=null&&isFinite(v)&&v!==T[k[0]]){T[k[0]]=v;ch=true}});
+  if(ch){var cur=A.findIndex(function(a,i){return pins[i]&&pins[i].classList.contains('on')});if(cur>-1)pick(cur)}
+});
+
 
 (function(){
   var KW={hotte:'hotte aspirante extracteur',frigo:'frigo refrigerateur congelateur congelo combine frigidaire',plaque:'plaque plaques cuisson table induction vitroceramique gaz',four:'four encastrable pyrolyse chaleur tournante',lv:'lave vaisselle lavevaisselle vaisselle',robot:'robot cuisine thermomix cookeo kitchenaid companion monsieur cuiseur multifonction',cafe:'cafe machine expresso espresso nespresso dolce gusto senseo delonghi krups broyeur',sl:'seche linge sechelinge sechoir secheuse',ll:'lave linge lavelinge machine laver lessive hublot',tv:'tele television tv ecran oled led lcd smart',console:'console jeux playstation ps4 ps5 xbox switch nintendo',manette:'manette joystick dualsense dualshock joy con',chat:'chat chaton minou'};
