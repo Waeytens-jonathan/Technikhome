@@ -76,6 +76,7 @@
         <div class="lab" id="p-lab"></div>
         <div class="price" id="p-price"></div>
         <div id="p-rows"></div>
+        <div class="incl" id="p-incl"></div>
         <a class="btn cta" id="p-cta" href="/rdv.html">Prendre rendez-vous</a>
         <p class="nr" id="p-nr" hidden>Réparation en atelier uniquement : pas de rendez-vous à domicile pour cet appareil.</p>
       </div>
@@ -117,6 +118,25 @@
     <div class="step"><b>Réparation</b><span>Intervention, essais, puis main-d'œuvre garantie.</span></div>
   </div>
   </div>
+
+<section class="zi" id="zone">
+  <div class="in">
+    <div class="zig">
+      <div class="zit">
+        <div class="lbl">Zone d'intervention</div>
+        <h2>Je me déplace dans un rayon de 30&nbsp;km autour de Lens</h2>
+        <p>J'interviens à domicile dans les secteurs 59 et 62, autour de Lens, Béthune et Arras.</p>
+        <ul>
+          <li><span>&#10003;</span>Rayon de 30&nbsp;km autour de Lens</li>
+          <li><span>&#10003;</span>Départements du Nord (59) et du Pas-de-Calais (62)</li>
+          <li><span>!</span>Au-delà de 30&nbsp;km : votre demande est enregistrée, puis validée par téléphone avant confirmation</li>
+        </ul>
+        <a class="btn lg" href="/rdv.html">Prendre rendez-vous</a>
+      </div>
+      <figure class="zim"><img src="img/zone-intervention.jpg" alt="Carte de la zone d'intervention : un rayon de 30 km autour de Lens, avec Béthune, Arras et Lille" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
 
 <section class="faqcta">
   <div class="in">
@@ -178,7 +198,7 @@ var R={
  Buanderie:{img:'img/buanderie.jpg',w:720,h:1000,alt:'Buanderie : sèche-linge posé sur un lave-linge',max:500},
  Salon:{img:'img/salon.jpg',w:1254,h:1254,alt:'Salon : téléviseur mural, console de jeux, manette et chat'}
 };
-var T={cuisson:70,lavage:70,froid:70};
+var T={cuisson:70,lavage:70,froid:70,dep2:25};
 function eur(n){return n+' €'}
 var CAT={hotte:'cuisson',plaque:'cuisson',four:'cuisson',lv:'lavage',sl:'lavage',ll:'lavage',frigo:'froid'};
 var A=[
@@ -245,6 +265,14 @@ var BR={sl:W,ll:W,lv:W,four:F,plaque:C,hotte:['Elica','Falmec','Bosch','Siemens'
  console:['PlayStation (Sony)','Xbox (Microsoft)','Nintendo','Steam Deck'],manette:['PlayStation (Sony)','Xbox (Microsoft)','Nintendo','Steam Deck'],
  tv:['Samsung','LG','Sony','Philips','Panasonic','Hisense','TCL','Thomson','Toshiba']};
 var MORE={sl:1,ll:1,lv:1,four:1,plaque:1,hotte:1,frigo:1,robot:1,cafe:1,tv:1};
+function inclHtml(a){
+  var L=[];
+  if(a.id==='chat')return '';
+  if(a.noRdv){L.push(['x','Pièces détachées en supplément, annoncées dans le devis avant toute réparation.'])}
+  else if(a.id==='tv'){L.push(['x','Pièces détachées en supplément, annoncées dans le devis avant toute réparation.']);L.push(['i','À domicile, un second passage pour poser la pièce coûte '+eur(T.dep2)+' de déplacement, en plus de la pièce.'])}
+  else{L.push(['i','Le tarif comprend le déplacement, le diagnostic et la main-d\u2019œuvre.']);L.push(['x','Les pièces détachées ne sont pas incluses : elles sont annoncées dans le devis avant toute réparation.']);L.push(['i','Si un second passage est nécessaire pour poser la pièce : '+eur(T.dep2)+' de déplacement, en plus de la pièce.'])}
+  return L.map(function(l){return '<div class="il '+l[0]+'"><span>'+(l[0]==='x'?'!':'\u2713')+'</span><p>'+l[1]+'</p></div>'}).join('');
+}
 function brandRow(id){
   var h='<div class="row brands"><span>Marques</span><div class="bl">'+BR[id].map(function(b){return '<i>'+b+'</i>'}).join('')+(MORE[id]?'<i class="mo">et autres</i>':'')+'</div><p class="bn">Votre marque n\u2019est pas listée ? <a href="/contact.html">Contactez-nous</a>.</p></div>';
   return h;
@@ -304,6 +332,7 @@ function pick(i){
   document.getElementById('p-lab').textContent=a.lab||((T.cuisson===T.lavage&&T.lavage===T.froid)?'Tarif unique, tous appareils':'Déplacement, diagnostic et main-d\u2019œuvre inclus');
   var pr=document.getElementById('p-price');pr.textContent=a.price||eur(T.cuisson);pr.className='price'+(a.small?' sm':'');
   document.getElementById('p-rows').innerHTML=rows.map(function(r){if(r[0]==='Marques'&&BR[a.id])return brandRow(a.id);return '<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');
+  document.getElementById('p-incl').innerHTML=inclHtml(a);
   var cta=document.getElementById('p-cta');
   cta.textContent=a.noRdv?'Nous contacter':(a.cta||('Prendre rendez-vous : '+a.n.toLowerCase()));
   cta.setAttribute('href',a.noRdv?'/contact.html':'/rdv.html');
@@ -317,7 +346,7 @@ room('Cuisine');pick(defIdx('Cuisine'));
 (window.siteConfig||Promise.resolve(null)).then(function(c){
   if(!c)return;
   var ch=false;
-  [['cuisson','tarif_cuisson'],['lavage','tarif_lavage'],['froid','tarif_froid']].forEach(function(k){var v=Number(c[k[1]]);if(c[k[1]]!=null&&isFinite(v)&&v!==T[k[0]]){T[k[0]]=v;ch=true}});
+  [['cuisson','tarif_cuisson'],['lavage','tarif_lavage'],['froid','tarif_froid'],['dep2','tarif_deplacement2']].forEach(function(k){var v=Number(c[k[1]]);if(c[k[1]]!=null&&isFinite(v)&&v!==T[k[0]]){T[k[0]]=v;ch=true}});
   if(ch){var cur=A.findIndex(function(a,i){return pins[i]&&pins[i].classList.contains('on')});if(cur>-1)pick(cur)}
 });
 

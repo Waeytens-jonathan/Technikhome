@@ -286,3 +286,25 @@ header.site{grid-template-columns:auto 1fr}
 .row.brands .bl i.mo{background:transparent;border-style:dashed;color:#C9D2DE;font-weight:400}
 .row.brands .bn{margin:10px 0 0;font-size:13px;color:#B8C4D3}
 .row.brands .bn a{color:var(--orange);font-weight:600}
+
+.incl{margin:6px 0 0}
+.il{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid #2B3C52;font-size:14px;line-height:1.45;color:#C9D2DE}
+.il p{margin:0;color:inherit;font-size:14px}
+.il span{flex-shrink:0;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px;background:rgba(95,191,132,.2);color:#7FD6A0}
+.il.x{color:#fff;font-weight:600}
+.il.x span{background:var(--orange);color:#0D1B2A}
+.incl~.cta{margin-top:16px}
+
+/* Zone d'intervention */
+.zi{padding:72px 0 0}
+.zig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:44px;align-items:center}
+.zi .lbl{color:var(--ord);font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+.zi h2{font-size:32px;line-height:1.15;margin:0 0 12px;color:var(--navy)}
+.zi p{color:var(--mut);margin:0 0 18px}
+.zi ul{list-style:none;margin:0 0 24px;padding:0}
+.zi li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);font-size:16px}
+.zi li span{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:#E4F5EA;color:#168a47;margin-top:1px}
+.zi li:last-child span{background:var(--tint);color:var(--ord)}
+.zim{margin:0;border-radius:18px;overflow:hidden;box-shadow:0 18px 44px rgba(13,27,42,.22);border:1px solid var(--line)}
+.zim img{display:block;width:100%;height:auto}
+@media (max-width:860px){.zig{grid-template-columns:1fr;gap:26px}.zi h2{font-size:26px}.zim{order:-1}}

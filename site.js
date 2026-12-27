@@ -30,7 +30,7 @@
       if(!window.supabase) return null;
       var sb = window.supabase.createClient(SB_URL, SB_KEY);
       var r = await sb.from('agenda_config')
-        .select('banniere_active,banniere_message,banniere_date_debut,banniere_date_fin,avis_note_globale,avis_liste,alerte_faux_avis_active,alerte_faux_avis_texte,tarif_cuisson,tarif_lavage,tarif_froid,tarif_composant,tarif_irreparable')
+        .select('banniere_active,banniere_message,banniere_date_debut,banniere_date_fin,avis_note_globale,avis_liste,alerte_faux_avis_active,alerte_faux_avis_texte,tarif_cuisson,tarif_lavage,tarif_froid,tarif_composant,tarif_irreparable,tarif_deplacement2')
         .eq('id', 1).single();
       if(r.error || !r.data) return null;
       return r.data;
