@@ -61,7 +61,7 @@
     if(closedNow && !fin){
       rdvFerme = true;
       rdvMsg = 'La prise de RDV est momentanément indisponible : ' + (texte ? texte.textContent : 'nous sommes fermés') + '.';
-      document.querySelectorAll('a[href="/rdv.html"], a[href="rdv.html"]').forEach(function(a){ window.markRdvClosed(a, true); });
+      document.querySelectorAll('a[href^="/rdv.html"], a[href^="rdv.html"]').forEach(function(a){ window.markRdvClosed(a, true); });
     }
   });
 })();

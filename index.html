@@ -402,7 +402,8 @@ function pick(i){
   document.getElementById('p-incl').innerHTML=inclHtml(a);
   var cta=document.getElementById('p-cta');
   cta.textContent=a.noRdv?'Nous contacter':(a.cta||('Prendre rendez-vous : '+a.n.toLowerCase()));
-  cta.setAttribute('href',a.noRdv?'/contact.html':'/rdv.html');
+  var RDVAPP={lv:'Lave-vaisselle',ll:'Lave-linge',sl:'Sèche-linge',four:'Four',plaque:'Plaques de cuisson',frigo:'Réfrigérateur / Congélateur',tv:'TV / Audiovisuel'};
+  cta.setAttribute('href',a.noRdv?'/contact.html':'/rdv.html?appareil='+encodeURIComponent(RDVAPP[a.id]||'Autre')+(RDVAPP[a.id]?'':'&detail='+encodeURIComponent(a.n)));
   if(window.markRdvClosed)window.markRdvClosed(cta,!a.noRdv);
   document.getElementById('p-nr').hidden=!a.noRdv;
 }

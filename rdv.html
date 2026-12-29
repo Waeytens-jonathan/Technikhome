@@ -1425,6 +1425,21 @@ document.getElementById('plaque-delete-btn')?.addEventListener('click', async ()
   try{ await sb.from('plaque_photos_temp').delete().eq('code', plaqueCode); }catch(e){ /* rien à supprimer, pas grave */ }
 });
 
+// Pré-remplissage depuis la page d'accueil (?appareil=Lave-vaisselle&detail=Hotte aspirante)
+(function(){
+  try{
+    const qs = new URLSearchParams(location.search);
+    const app = qs.get('appareil'), det = (qs.get('detail') || '').slice(0, 80);
+    const sel = document.getElementById('appareil');
+    if(app && sel && [...sel.options].some(o => o.value === app || o.text === app)){
+      sel.value = [...sel.options].find(o => o.value === app || o.text === app).value;
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+      const pa = document.getElementById('panne');
+      if(app === 'Autre' && det && pa && !pa.value) pa.value = det + ' : ';
+    }
+  }catch(e){ /* sans effet : le formulaire reste vide */ }
+})();
+
 loadAgendaConfig().then(() => renderDateScroller());
 
 </script>
