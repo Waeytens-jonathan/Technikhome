@@ -463,17 +463,20 @@ header.site{grid-template-columns:auto 1fr}
       <div class="form-row">
         <div class="field">
           <label for="tel">Téléphone</label>
-          <input type="tel" id="tel" placeholder="06 / 07..." required autocomplete="tel">
+          <input type="tel" id="tel" placeholder="06 / 07..." required autocomplete="tel" aria-describedby="tel-hint">
+          <small id="tel-hint" role="alert" style="display:none;margin-top:0.35rem;font-size:0.82rem;line-height:1.4;font-weight:400;color:#B42318;"></small>
         </div>
         <div class="field">
           <label for="email">Email</label>
           <input type="email" id="email" placeholder="votre@email.fr" required autocomplete="email" aria-describedby="confirm-mail-notice">
-          <small id="confirm-mail-notice" style="display:none;margin-top:0.35rem;font-size:0.8rem;line-height:1.4;font-weight:400;color:var(--gray);">Vous recevrez un email avec un bouton de confirmation : cliquez dessus dans les <span id="confirm-mail-delai">30</span> minutes pour valider votre rendez-vous.</small>
+          <small id="confirm-mail-notice" style="display:none;margin-top:0.4rem;font-size:0.82rem;line-height:1.45;font-weight:400;color:var(--ord);"><strong>Attention :</strong> vous allez recevoir un email avec un bouton de confirmation. Cliquez dessus dans les <span id="confirm-mail-delai">30</span> minutes, sinon votre rendez-vous ne sera pas confirmé.</small>
+          <small id="email-hint" role="alert" style="display:none;margin-top:0.35rem;font-size:0.82rem;line-height:1.4;font-weight:400;color:#B42318;"></small>
         </div>
       </div>
       <div class="field">
         <label for="tel-interlocuteur">Autre numéro pour le jour du RDV <span style="font-size:0.8rem;font-weight:400;opacity:0.7;">(optionnel — si ce n'est pas vous qui accueillerez le technicien)</span></label>
         <input type="tel" id="tel-interlocuteur" placeholder="Ex : numéro d'un proche présent sur place" autocomplete="off">
+        <small id="telint-hint" role="alert" style="display:none;margin-top:0.35rem;font-size:0.82rem;line-height:1.4;font-weight:400;color:#B42318;"></small>
       </div>
     </div>
 
@@ -684,7 +687,10 @@ async function loadAgendaConfig(){
       const nb = document.getElementById('confirm-mail-notice');
       const dl = document.getElementById('confirm-mail-delai');
       if(dl) dl.textContent = String(data.confirmation_delai_min || 30);
-      if(nb) nb.style.display = 'block';
+      // Affiché dès que le champ Email est sélectionné (et reste visible ensuite)
+      const em = document.getElementById('email');
+      const montrer = () => { if(nb) nb.style.display = 'block'; };
+      if(em){ em.addEventListener('focus', montrer); if(em.value) montrer(); }
     }
     // Les dates de la bannière de fermeture bloquent aussi le calendrier (jours ouverts hors période restent réservables)
     if(data.banniere_active && (data.banniere_date_debut || data.banniere_date_fin)){
@@ -1063,7 +1069,9 @@ function selectSlot(slot, cardEl){
 
 function updateSubmitState(){
   const cgvChecked = document.getElementById('cgv-check').checked;
-  document.getElementById('submit-btn').disabled = !(selectedDate && selectedSlot && cgvChecked);
+  const cpTxt = (document.getElementById('cp').value || '').trim();
+  const cpHorsZone = cpTxt.length >= 2 && !(cpTxt.startsWith('59') || cpTxt.startsWith('62'));
+  document.getElementById('submit-btn').disabled = !(selectedDate && selectedSlot && cgvChecked) || cpHorsZone;
 }
 document.getElementById('cgv-check').addEventListener('change', updateSubmitState);
 
@@ -1073,6 +1081,52 @@ function showToastError(msg){
   errEl.style.display = 'block';
   setTimeout(() => { errEl.style.display = 'none'; }, 6000);
 }
+
+// ---------- Validation téléphone / email (avant envoi) ----------
+const DOMAINES_JETABLES = ['mailinator.com','yopmail.com','yopmail.fr','yopmail.net','guerrillamail.com','guerrillamail.net','sharklasers.com','10minutemail.com','tempmail.com','temp-mail.org','trashmail.com','getnada.com','maildrop.cc','dispostable.com','throwawaymail.com','fakeinbox.com','mailnesia.com','mohmal.com','tempr.email','emailondeck.com','jetable.org','mintemail.com','discard.email','burnermail.io','spamgourmet.com','trbvm.com','tmpmail.org','tempail.com','mail.tm','moakt.com'];
+const FAUTES_DOMAINE = {'gmial.com':'gmail.com','gmal.com':'gmail.com','gmai.com':'gmail.com','gamil.com':'gmail.com','gnail.com':'gmail.com','gmail.con':'gmail.com','gmail.fr':'gmail.com','gmail.cm':'gmail.com','gmil.com':'gmail.com','hotmal.com':'hotmail.com','hotmal.fr':'hotmail.fr','hotmai.com':'hotmail.com','hotmai.fr':'hotmail.fr','hotmail.con':'hotmail.com','hotmail.cm':'hotmail.com','homail.com':'hotmail.com','outlok.com':'outlook.com','outlook.con':'outlook.com','outloo.com':'outlook.com','yaho.fr':'yahoo.fr','yahoo.con':'yahoo.com','yahou.fr':'yahoo.fr','yhoo.fr':'yahoo.fr','orange.er':'orange.fr','orange.f':'orange.fr','orage.fr':'orange.fr','wanadoo.f':'wanadoo.fr','free.f':'free.fr','sfr.f':'sfr.fr','laposte.nte':'laposte.net','icloud.con':'icloud.com','iclod.com':'icloud.com'};
+
+function validerTel(brut, obligatoire){
+  let v = String(brut || '').trim();
+  if(!v) return obligatoire ? { ok:false, msg:'Merci d\'indiquer votre numéro de téléphone.' } : { ok:true };
+  v = v.replace(/[\s.\-()]/g, '');
+  if(/^(\+33|0033)/.test(v)) v = '0' + v.replace(/^(\+33|0033)/, '');
+  if(!/^\d+$/.test(v)) return { ok:false, msg:'Le numéro ne doit contenir que des chiffres.' };
+  if(v.length !== 10 || !/^0[1-79]/.test(v)) return { ok:false, msg:'Ce numéro ne semble pas valide. Exemple : 06 XX XX XX XX.' };
+  const reste = v.slice(2);
+  if(/^(\d)\1+$/.test(reste) || v === '0123456789' || v === '0987654321' || /^0[1-9](12345678|01234567|23456789|87654321)$/.test(v))
+    return { ok:false, msg:'Ce numéro ne semble pas réel. Merci d\'indiquer un numéro valide.' };
+  return { ok:true };
+}
+
+function validerEmail(brut){
+  const v = String(brut || '').trim();
+  if(!v) return { ok:false, msg:'L\'adresse email est obligatoire pour confirmer votre rendez-vous.' };
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || /\.\./.test(v)) return { ok:false, msg:'Cette adresse email ne semble pas valide. Exemple : nom@exemple.fr' };
+  const [local, domaine] = [v.slice(0, v.lastIndexOf('@')), v.slice(v.lastIndexOf('@') + 1).toLowerCase()];
+  if(DOMAINES_JETABLES.includes(domaine)) return { ok:false, msg:'Les adresses email temporaires ne sont pas acceptées. Merci d\'utiliser votre adresse habituelle.' };
+  if(FAUTES_DOMAINE[domaine]) return { ok:false, msg:'Vouliez-vous dire ' + local + '@' + FAUTES_DOMAINE[domaine] + ' ?', correction: local + '@' + FAUTES_DOMAINE[domaine] };
+  return { ok:true };
+}
+
+function afficherHint(idHint, res){
+  const h = document.getElementById(idHint);
+  if(!h) return;
+  if(res.ok){ h.style.display = 'none'; h.textContent = ''; return; }
+  h.textContent = res.msg;
+  if(res.correction){
+    const a = document.createElement('a');
+    a.href = '#'; a.textContent = ' Corriger'; a.style.cssText = 'font-weight:600;color:var(--ord);';
+    a.addEventListener('click', ev => { ev.preventDefault(); document.getElementById('email').value = res.correction; afficherHint('email-hint', { ok:true }); });
+    h.appendChild(a);
+  }
+  h.style.display = 'block';
+}
+
+document.getElementById('tel').addEventListener('blur', () => afficherHint('tel-hint', validerTel(document.getElementById('tel').value, false)));
+document.getElementById('tel-interlocuteur').addEventListener('blur', () => afficherHint('telint-hint', validerTel(document.getElementById('tel-interlocuteur').value, false)));
+document.getElementById('email').addEventListener('blur', () => { const v = document.getElementById('email').value; if(v.trim()) afficherHint('email-hint', validerEmail(v)); });
+['tel','tel-interlocuteur','email'].forEach(id => document.getElementById(id).addEventListener('input', () => afficherHint(id === 'email' ? 'email-hint' : (id === 'tel' ? 'tel-hint' : 'telint-hint'), { ok:true })));
 
 document.getElementById('rdv-form').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -1086,10 +1140,12 @@ document.getElementById('rdv-form').addEventListener('submit', async (e) => {
   }
 
   const emailVal = (document.getElementById('email').value || '').trim();
-  if(!emailVal){
-    showToastError('L\'adresse email est obligatoire pour confirmer votre rendez-vous.');
-    return;
-  }
+  const resTel = validerTel(document.getElementById('tel').value, true);
+  if(!resTel.ok){ afficherHint('tel-hint', resTel); document.getElementById('tel').focus(); showToastError(resTel.msg); return; }
+  const resTelInt = validerTel(document.getElementById('tel-interlocuteur').value, false);
+  if(!resTelInt.ok){ afficherHint('telint-hint', resTelInt); document.getElementById('tel-interlocuteur').focus(); showToastError(resTelInt.msg); return; }
+  const resEmail = validerEmail(emailVal);
+  if(!resEmail.ok){ afficherHint('email-hint', resEmail); document.getElementById('email').focus(); showToastError(resEmail.msg); return; }
 
   const dow = new Date(selectedDate + 'T00:00:00').getDay();
   if(dow === 0){
@@ -1100,10 +1156,17 @@ document.getElementById('rdv-form').addEventListener('submit', async (e) => {
     return;
   }
 
-  // Validation code postal
+  // Validation code postal : 5 chiffres, départements 59 ou 62 uniquement
   const cpVal = (document.getElementById('cp').value || '').trim();
-  if(cpVal && !cpVal.startsWith('59') && !cpVal.startsWith('62')){
-    showToastError('Nous n\'intervenons que dans les départements 59 (Nord) et 62 (Pas-de-Calais). Merci de nous contacter au 07 59 70 54 97 pour toute autre zone.');
+  if(!cpZoneOk(cpVal)){
+    const horsZone = cpVal.length >= 2 && !(cpVal.startsWith('59') || cpVal.startsWith('62'));
+    if(horsZone){
+      validateCP(cpVal);
+      showToastError('Nous n\'intervenons que dans le Nord (59) et le Pas-de-Calais (62). Pour une autre zone, appelez-nous au 07 59 70 54 97.');
+    } else {
+      showToastError('Merci d\'indiquer un code postal valide (5 chiffres).');
+    }
+    document.getElementById('cp').focus();
     return;
   }
 
@@ -1142,6 +1205,14 @@ document.getElementById('rdv-form').addEventListener('submit', async (e) => {
       })
     });
     const checkJson = await checkRes.json();
+    if(checkJson.email_domaine_invalide){
+      afficherHint('email-hint', { ok:false, msg:'Le domaine de cette adresse email semble inexistant. Vérifiez la saisie.' });
+      document.getElementById('email').focus();
+      showToastError('Cette adresse email semble invalide. Vérifiez la saisie.');
+      submitBtn.textContent = '📅 Confirmer la demande de rendez-vous';
+      updateSubmitState();
+      return;
+    }
     if(checkJson.bloque){
       document.getElementById('rdv-form').style.display = 'none';
       document.getElementById('client-bloque-message').style.display = 'block';
@@ -1353,13 +1424,16 @@ document.addEventListener('click', e => {
 });
 
 // ---------- Validation CP ----------
+function cpZoneOk(val){ return /^(59|62)\d{3}$/.test(val); }
 function validateCP(cp){
   const cpEl = document.getElementById('cp');
   const errEl = document.getElementById('cp-error');
   const val = (cp || cpEl.value || '').trim();
-  const valid = val.startsWith('59') || val.startsWith('62');
-  errEl.style.display = val.length >= 2 && !valid ? 'block' : 'none';
-  return valid || val.length < 2;
+  const prefixeKo = val.length >= 2 && !(val.startsWith('59') || val.startsWith('62'));
+  errEl.textContent = 'Nous n\'intervenons que dans le Nord (59) et le Pas-de-Calais (62). Pour une autre zone, appelez-nous au 07 59 70 54 97.';
+  errEl.style.display = prefixeKo ? 'block' : 'none';
+  updateSubmitState();
+  return !prefixeKo;
 }
 
 document.getElementById('cp').addEventListener('input', e => {
