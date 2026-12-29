@@ -1194,9 +1194,11 @@ document.getElementById('rdv-form').addEventListener('submit', async (e) => {
     // La création/liaison de la fiche client est désormais gérée par la fonction Edge
     // (le site public n'a pas les droits d'écriture directs sur "clients"/"rdv", RLS oblige).
 
+    let confirmData = null;
     try{
-      const { error: confirmError } = await sb.functions.invoke('send-rdv-confirmation', {
+      const { data: confirmResp, error: confirmError } = await sb.functions.invoke('send-rdv-confirmation', {
         body: {
+          depuis_site: true,
           app_id: row.app_id,
           nom: row.nom, prenom: row.prenom, email: row.email, tel: row.tel,
           date: row.date, creneau: row.creneau,
@@ -1205,13 +1207,22 @@ document.getElementById('rdv-form').addEventListener('submit', async (e) => {
         }
       });
       if(confirmError) console.error('Erreur envoi email confirmation :', confirmError);
+      confirmData = confirmResp || null;
       // Le statut d'envoi (email_confirmation_envoye / erreur) est désormais enregistré
       // par la fonction Edge elle-même (le site public n'a pas les droits d'écriture directs sur "rdv").
     }catch(emailErr){
       console.error('Erreur envoi email confirmation :', emailErr);
     }
 
-    if(rdvDistanceKm != null && rdvDistanceKm > 30){
+    const confirmationRequise = !!(confirmData && confirmData.confirmation_requise);
+    if(confirmationRequise){
+      // Le RDV n'est réservé qu'après clic sur le lien reçu par email
+      const mailKo = !!confirmData.error;
+      document.getElementById('form-success-titre').textContent = mailKo ? 'Email de confirmation non envoyé' : 'Vérifiez votre boîte mail';
+      document.getElementById('form-success-detail').textContent = mailKo
+        ? 'Nous n\'avons pas pu envoyer l\'email à cette adresse. Appelez-nous au 07 59 70 54 97 pour valider votre rendez-vous.'
+        : 'Un email vient de vous être envoyé. Cliquez sur « Confirmer mon rendez-vous » dans les ' + (confirmData.delai_min || 30) + ' minutes pour réserver votre créneau. Pensez à regarder dans vos courriers indésirables.';
+    } else if(rdvDistanceKm != null && rdvDistanceKm > 30){
       document.getElementById('form-success-titre').textContent = '📞 Votre demande est enregistrée';
       document.getElementById('form-success-detail').textContent = 'Votre adresse se situe à plus de 30 km de Lens : nous vous recontacterons par téléphone pour valider ce rendez-vous avant confirmation définitive.';
     } else {
@@ -1226,6 +1237,11 @@ document.getElementById('rdv-form').addEventListener('submit', async (e) => {
     submitBtn.style.display = 'none';
     renderDateScroller();
     document.getElementById('form-success').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if(confirmationRequise){
+      const redirBloc = document.getElementById('redirect-countdown');
+      if(redirBloc && redirBloc.parentElement && redirBloc.parentElement.parentElement) redirBloc.parentElement.parentElement.style.display = 'none';
+      return;
+    }
     const totalSeconds = 4;
     const circle = document.getElementById('redirect-progress-circle');
     const countdownEl = document.getElementById('redirect-countdown');

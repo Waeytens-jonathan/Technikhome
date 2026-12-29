@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Confirmation du rendez-vous | Technik-Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b1623;--card:#13273b;--line:#1e3045;--txt:#eef2f7;--mut:#9fb0c3;--or:#f5a623}
+body{background:var(--bg);color:var(--txt);font-family:'DM Sans',system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+.top{padding:16px 20px 14px;border-bottom:1px solid var(--line)}
+.wm{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.08em;line-height:1}
+.wm b{color:var(--or);font-weight:400}
+main{flex:1;width:100%;max-width:460px;margin:0 auto;padding:36px 20px 32px}
+.ey{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:10px;font-weight:700}
+h1{font-size:1.5rem;font-weight:500;line-height:1.25;margin-bottom:12px}
+.sub{font-size:.97rem;color:var(--mut);line-height:1.6}
+.sub a{color:var(--or);text-decoration:none;font-weight:500}
+.ic{width:52px;height:52px;margin-bottom:20px;display:block}
+.ic circle{fill:var(--card);stroke:var(--or);stroke-width:2}
+.ic path{fill:none;stroke:var(--or);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.ok path{stroke-dasharray:40;stroke-dashoffset:40;animation:dr .5s .2s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.wait{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--or);border-radius:50%;animation:sp .8s linear infinite;margin-bottom:20px}
+@keyframes sp{to{transform:rotate(360deg)}}
+[hidden]{display:none !important}
+@media (prefers-reduced-motion:reduce){.ok path{animation:none;stroke-dashoffset:0}.wait{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><span class="wm">TECHNIK<b>-HOME</b></span></header>
+<main>
+  <section id="v-load"><div class="wait" role="status" aria-label="Chargement"></div><p class="sub">Confirmation en cours…</p></section>
+
+  <section id="v-ok" hidden>
+    <svg class="ic ok" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M16 27l8 8 13-17"/></svg>
+    <p class="ey">Confirmé</p>
+    <h1>Rendez-vous confirmé</h1>
+    <p class="sub" id="ok-detail"></p>
+  </section>
+
+  <section id="v-exp" hidden>
+    <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M26 15v12l8 5"/></svg>
+    <p class="ey">Délai dépassé</p>
+    <h1>Ce lien a expiré</h1>
+    <p class="sub">Le créneau a été libéré. Vous pouvez refaire une demande sur <a href="https://www.technikhome.fr/rdv.html">technikhome.fr</a> ou m'appeler au <a href="tel:+33759705497">07 59 70 54 97</a>.</p>
+  </section>
+
+  <section id="v-bad" hidden>
+    <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M19 19l14 14M33 19L19 33"/></svg>
+    <p class="ey">Lien invalide</p>
+    <h1>Ce lien ne fonctionne plus</h1>
+    <p class="sub">Pour réserver, passez par <a href="https://www.technikhome.fr/rdv.html">technikhome.fr</a> ou appelez le <a href="tel:+33759705497">07 59 70 54 97</a>.</p>
+  </section>
+</main>
+<script>
+const SUPABASE_URL = 'https://gzrqkapwjwlwkvwtykfi.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_EKs2eR3Du9MYSnUgeTFtBQ_vnOOFqHt';
+let sb = null;
+try{ sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }catch(e){}
+
+function show(id){ ['v-load','v-ok','v-exp','v-bad'].forEach(function(v){ document.getElementById(v).hidden = (v !== id); }); }
+function creneauTxt(c){ return c === 'matin' ? 'le matin, entre 10h et 12h' : (c === 'apresmidi' ? "l'après-midi, entre 12h et 18h" : ''); }
+function dateTxt(iso){
+  if(!iso) return '';
+  var d = new Date(iso + 'T12:00:00');
+  var t = d.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+(async function(){
+  var token = new URLSearchParams(location.search).get('t') || '';
+  if(!sb || token.length < 20){ show('v-bad'); return; }
+  try{
+    var res = await sb.functions.invoke('confirmer-rdv', { body: { token: token } });
+    var d = res.data;
+    if(res.error && !d){ show('v-bad'); return; }
+    if(d && (d.statut === 'ok' || d.statut === 'deja')){
+      var txt = dateTxt(d.date);
+      var cr = creneauTxt(d.creneau);
+      document.getElementById('ok-detail').textContent =
+        (txt ? txt + (cr ? ', ' + cr + '.' : '.') + ' ' : '') +
+        (d.statut === 'deja' ? 'Votre rendez-vous était déjà confirmé.' : 'Vous allez recevoir un email de confirmation.');
+      show('v-ok');
+    } else if(d && d.statut === 'expire'){ show('v-exp'); }
+    else { show('v-bad'); }
+  }catch(e){ show('v-bad'); }
+})();
+</script>
+</body>
+</html>
