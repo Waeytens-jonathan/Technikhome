@@ -344,7 +344,7 @@ header.site{grid-template-columns:auto 1fr}
   .pq-mk.on .pq-tag.first{opacity:1}
   .pq-arrow{position:absolute;left:-2px;top:-52px;width:56px;height:56px;animation:pqbob 1.2s ease-in-out infinite}
   @keyframes pqbob{50%{transform:translate(-7px,7px)}}
-  .pq-mk.back .pq-tag{left:-10px;bottom:auto;top:-62px;transform:translateX(-100%);white-space:normal;width:150px;text-align:right}
+  .pq-mk.back .pq-tag{left:30px;bottom:auto;top:16px;transform:translateX(-100%);white-space:normal;width:150px;max-width:150px;text-align:right}
   .pq-card{position:absolute;right:10px;bottom:10px;width:168px;background:#fff;border:1px solid #c9ced6;border-radius:8px;padding:7px 9px;color:#2c2c2c;font-size:10.5px;line-height:1.4;animation:pqrise .5s both;overflow:hidden}
   .pq-card[hidden]{display:none}
   @keyframes pqrise{from{opacity:0;transform:translateY(14px)}}
@@ -369,6 +369,31 @@ header.site{grid-template-columns:auto 1fr}
   .pq-btn{background:transparent;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;font-size:.82rem;cursor:pointer;font-family:inherit}
   .pq-btn:hover{border-color:var(--orange)}
   @media (prefers-reduced-motion:reduce){.pq-cam,.pq-in{transition:none}}
+
+  /* ===== Bloc photo de la plaque ===== */
+  .pp-row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px;align-items:stretch;margin:0.6rem 0 0.9rem}
+  @media(max-width:520px){.pp-row{grid-template-columns:minmax(0,1fr)}}
+  .pp-lab{background:#fff;border:1px solid #c9ced6;border-radius:8px;padding:8px 9px;color:#2c2c2c;font-size:10.5px;line-height:1.4;position:relative;overflow:hidden;align-self:center;text-transform:none;letter-spacing:0;font-weight:400}
+  .pp-bars{height:16px;margin:3px 0 4px;position:relative;background:repeating-linear-gradient(90deg,#2c2c2c 0 2px,#fff 2px 4px,#2c2c2c 4px 5px,#fff 5px 8px,#2c2c2c 8px 11px,#fff 11px 12px)}
+  .pp-sc{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--orange);animation:ppsc 1.7s ease-in-out infinite alternate}
+  @keyframes ppsc{from{left:0}to{left:calc(100% - 2px)}}
+  .pp-mod{background:#fdebc8;color:#4a2c00;font-weight:700;border-radius:3px;padding:0 3px;animation:ppgl 1.6s ease-in-out infinite}
+  @keyframes ppgl{50%{box-shadow:0 0 0 3px rgba(245,166,35,.5)}}
+  .pp-where{display:flex;flex-direction:column;justify-content:center;gap:6px;background:var(--bg-dark);border-radius:12px;padding:12px 14px;cursor:pointer;border:1px solid transparent;text-align:left;width:100%;font-family:inherit;color:var(--text);text-transform:none;letter-spacing:0}
+  .pp-where:hover{border-color:var(--orange)}
+  .pp-where b{font-size:1rem;font-weight:700}.pp-where span{font-size:.85rem;color:var(--gray);font-weight:400}
+  .pp-where u{color:var(--ord);font-size:.85rem;text-decoration:none;font-weight:700}
+  .pp-tiles{gap:10px;flex-wrap:wrap;flex-direction:row}
+  .pp-tile{flex:1 1 220px;border:1px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;background:var(--card-bg);text-align:left;font-family:inherit;color:var(--text);display:flex;flex-direction:column;gap:4px;position:relative;text-transform:none;letter-spacing:0}
+  .pp-tile:hover{border-color:var(--orange)}
+  .pp-tile b{font-size:1rem;font-weight:700}.pp-tile span{font-size:.85rem;color:var(--gray);line-height:1.4;font-weight:400}
+  .pp-tile.pp-rec{border:2px solid var(--orange);padding:13px}
+  .pp-tile em{position:absolute;top:-10px;right:12px;font-style:normal;font-size:11px;background:var(--orange);color:#2b1a00;border-radius:999px;padding:2px 9px;font-weight:700}
+  .pp-alt{font-size:.82rem;color:var(--gray);margin:0.8rem 0 0;text-align:center;text-transform:none;letter-spacing:0;font-weight:400}
+  .field .pp-tile,.field .pp-where{display:flex !important;flex-direction:column !important;align-items:flex-start !important;text-align:left !important;text-transform:none !important;letter-spacing:0 !important;margin:0 !important}
+  .field .pp-tile b,.field .pp-where b,.field .pp-tile span,.field .pp-where span,.field .pp-where u{display:block;text-align:left}
+  .field .pp-alt{text-align:center}
+  .field .pp-tile.pp-rec{border:2px solid var(--orange) !important;padding:13px !important}
 </style>
 </head>
 <body style="background:#E9EDF2">
@@ -479,32 +504,29 @@ header.site{grid-template-columns:auto 1fr}
 
       <div class="field">
         <label>Photo de la plaque signalétique <span style="text-transform:none;font-weight:400;">(facultatif)</span></label>
-        <p style="font-size:0.82rem;color:var(--gray);margin-bottom:0.9rem;">Nous aide à préparer la bonne pièce avant notre passage. <button type="button" id="ouvrir-astuces-plaque-btn" style="background:none;border:none;padding:0;color:var(--orange);text-decoration:underline;cursor:pointer;font-size:inherit;font-family:inherit;">Où la trouver ?</button></p>
+
+        <div class="pp-row">
+          <div class="pp-lab" aria-hidden="true"><b>Plaque signalétique</b><div class="pp-bars"><span class="pp-sc"></span></div>Modèle : <span class="pp-mod">MOD WAT28440FF</span><br>N° de série : S/N 4521 0087 9</div>
+          <button type="button" id="ouvrir-astuces-plaque-btn" class="pp-where"><b id="pp-where-t">Où trouver la plaque signalétique ?</b><span>Visite animée en 10 secondes, avec un schéma de votre appareil.</span><u>Voir où la trouver</u></button>
+        </div>
 
         <!-- Affiché sur PC : choix entre PC et téléphone (avec QR code) -->
-        <div id="plaque-choice-buttons" style="display:none;flex-direction:column;gap:0.6rem;">
-          <label for="plaque-file-input" style="display:block;background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:0.8rem 1rem;font-size:0.9rem;cursor:pointer;text-align:center;">
-            J'ai la photo sur mon PC
-          </label>
-          <input type="file" id="plaque-file-input" accept="image/*" style="display:none;">
+        <div id="plaque-choice-buttons" class="pp-tiles" style="display:none;">
+          <button type="button" id="plaque-open-qr-btn" class="pp-tile pp-rec"><em>Le plus simple</em><b>Prendre la photo avec mon téléphone</b><span>Scanner un code avec le téléphone.</span></button>
 
-          <button type="button" id="plaque-open-qr-btn" style="display:block;background:var(--card-bg);border:1px solid var(--orange);color:var(--white);border-radius:10px;padding:0.8rem 1rem;font-size:0.9rem;cursor:pointer;text-align:center;width:100%;">
-            J'ai la photo sur mon téléphone
-          </button>
+          <label for="plaque-file-input" class="pp-tile"><b>Envoyer depuis mon ordinateur</b><span>Choisir un fichier sur cet ordinateur.</span></label>
+          <input type="file" id="plaque-file-input" accept="image/*" style="display:none;">
         </div>
 
         <!-- Affiché sur mobile : ajout direct, pas de QR code (inutile sur son propre téléphone) -->
-        <div id="plaque-direct-buttons" style="display:none;flex-direction:column;gap:0.6rem;">
-          <label for="plaque-camera-input" style="display:block;background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:0.8rem 1rem;font-size:0.9rem;cursor:pointer;text-align:center;">
-            Prendre une photo
-          </label>
+        <div id="plaque-direct-buttons" class="pp-tiles" style="display:none;">
+          <label for="plaque-camera-input" class="pp-tile pp-rec"><em>Le plus simple</em><b>Prendre une photo</b><span>Ouvre l'appareil photo.</span></label>
           <input type="file" id="plaque-camera-input" accept="image/*" capture="environment" style="display:none;">
 
-          <label for="plaque-gallery-input" style="display:block;background:var(--card-bg);border:1px solid var(--orange);color:var(--white);border-radius:10px;padding:0.8rem 1rem;font-size:0.9rem;cursor:pointer;text-align:center;">
-            Choisir dans la galerie
-          </label>
+          <label for="plaque-gallery-input" class="pp-tile"><b>Choisir dans la galerie</b><span>Une photo déjà prise.</span></label>
           <input type="file" id="plaque-gallery-input" accept="image/*" style="display:none;">
         </div>
+        <p class="pp-alt">Pas de photo sous la main ? Saisissez simplement le modèle dans le champ ci-dessus.</p>
 
         <div id="plaque-result" style="display:none;">
           <img id="plaque-preview" alt="Aperçu plaque signalétique" style="max-width:100%;border-radius:10px;margin-top:0.8rem;">
@@ -1449,7 +1471,7 @@ const PQ = (function(){
     frigo: { n:'Frigo / congélateur', img:'img/plaque-frigo.webp', steps:[
       { t:'Parois gauche ou droite, à l\u2019intérieur', pts:[{x:35.6,y:35.5},{x:64.4,y:35.5}], zoom:1.7 },
       { t:'Derrière les bacs à légumes, côté gauche ou droit', pts:[{x:36.8,y:43.5},{x:63.2,y:43.5}], zoom:1.7 },
-      { t:'Ou derrière le frigo, au dos', back:{x:86,y:11} } ] }
+      { t:'Ou derrière le frigo, au dos', back:{x:86,y:15} } ] }
   };
   const keys = ['ll','sl','lv','four','frigo'];
   const MAP = { 'Lave-linge':'ll', 'Sèche-linge':'sl', 'Lave-vaisselle':'lv', 'Four':'four', 'Réfrigérateur / Congélateur':'frigo' };
@@ -1507,6 +1529,15 @@ const PQ = (function(){
   $('pq-pl').addEventListener('click', () => { playing = !playing; sync(); clearTimeout(timer); if(playing){ timer = setTimeout(next, 600); } else { view(idx); } });
   window.addEventListener('resize', () => { if($('astuces-plaque-modal').style.display === 'flex') view(idx); });
   return { open, close };
+})();
+
+// Titre du bouton "où trouver" : reprend l'appareil choisi
+(function(){
+  const sel = document.getElementById('appareil'), t = document.getElementById('pp-where-t');
+  if(!sel || !t) return;
+  const NOMS = { 'Lave-linge':'mon lave-linge', 'Sèche-linge':'mon sèche-linge', 'Lave-vaisselle':'mon lave-vaisselle', 'Four':'mon four', 'Plaques de cuisson':'ma plaque de cuisson', 'Réfrigérateur / Congélateur':'mon frigo', 'TV / Audiovisuel':'ma télé' };
+  const maj = () => { const n = NOMS[sel.value]; t.textContent = n ? 'Où est la plaque de ' + n + ' ?' : 'Où trouver la plaque signalétique ?'; };
+  sel.addEventListener('change', maj); maj();
 })();
 
 document.getElementById('ouvrir-astuces-plaque-btn')?.addEventListener('click', () => {
