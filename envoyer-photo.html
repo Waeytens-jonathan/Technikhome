@@ -1,155 +1,149 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Envoyer la photo de la plaque – Technik-Home</title>
+<title>Envoi de la photo de la plaque | Technik-Home</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-  :root {
-    --navy: #0d1b2a;
-    --orange: #f5a623;
-    --white: #f8f9fb;
-    --gray: #8a97a8;
-    --card-bg: #162233;
-    --border: rgba(255,255,255,0.07);
-    --green: #4ade80;
-    --red: #ff6b6b;
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--navy); color: var(--white); font-family: 'DM Sans', sans-serif;
-    min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.5rem;
-  }
-  main { max-width: 420px; width: 100%; }
-  .logo {
-    font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.05em;
-    text-align: center; margin-bottom: 1.6rem; display: block; color: var(--white); text-decoration: none;
-  }
-  .logo span { color: var(--orange); }
-  .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 1.8rem; text-align: center; }
-  h1 { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.02em; margin-bottom: 0.6rem; }
-  p.sub { color: var(--gray); font-size: 0.88rem; margin-bottom: 1.4rem; }
-  .upload-btn {
-    display: block; width: 100%; background: var(--orange); color: #1a1206; border: none; border-radius: 12px;
-    padding: 1.1rem; font-size: 1rem; font-weight: 700; cursor: pointer; margin-bottom: 0.8rem;
-  }
-  input[type="file"] { display: none; }
-  #preview { max-width: 100%; border-radius: 10px; margin: 1rem 0; display: none; }
-  .state-message { color: var(--gray); padding: 1rem 0; font-size: 0.9rem; }
-  .state-message.success { color: var(--green); }
-  .state-message.error { color: var(--red); }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b1623;--card:#13273b;--line:#1e3045;--line2:#27405a;--txt:#eef2f7;--mut:#9fb0c3;--dim:#6f859b;--or:#f5a623}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--txt);font-family:'DM Sans',system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;-webkit-text-size-adjust:100%}
+.top{padding:16px 20px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.wm{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.08em;line-height:1}
+.wm b{color:var(--or);font-weight:400}
+.step{font-size:.75rem;color:var(--dim);letter-spacing:.04em}
+main{flex:1;width:100%;max-width:460px;margin:0 auto;padding:28px 20px 32px}
+.ey{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:10px;font-weight:700}
+h1{font-size:1.45rem;font-weight:500;line-height:1.25;margin-bottom:10px}
+.sub{font-size:.95rem;color:var(--mut);line-height:1.55;margin-bottom:24px}
+.frame{position:relative;height:128px;border-radius:12px;background:#101f31;margin-bottom:24px}
+.frame i{position:absolute;width:22px;height:22px;border:2px solid var(--or)}
+.frame i:nth-child(1){left:14px;top:14px;border-right:0;border-bottom:0;border-radius:5px 0 0 0}
+.frame i:nth-child(2){right:14px;top:14px;border-left:0;border-bottom:0;border-radius:0 5px 0 0}
+.frame i:nth-child(3){left:14px;bottom:14px;border-right:0;border-top:0;border-radius:0 0 0 5px}
+.frame i:nth-child(4){right:14px;bottom:14px;border-left:0;border-top:0;border-radius:0 0 5px 0}
+.frame span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.8rem;color:#8fa3b8;text-align:center;padding:0 44px;line-height:1.4}
+.frame b{font-weight:500;color:#d5deea;font-size:.9rem}
+.btn{display:block;width:100%;border-radius:12px;padding:16px;font-size:1rem;font-weight:500;cursor:pointer;font-family:inherit;text-align:center;border:1px solid transparent;margin-bottom:10px}
+.btn.p{background:var(--or);color:#241600}
+.btn.s{background:var(--card);color:#dfe7f1;border-color:var(--line2)}
+.btn[disabled]{opacity:.6;cursor:default}
+.pv{width:100%;max-height:52vh;object-fit:contain;border-radius:12px;background:#e9edf2;display:block;margin-bottom:22px}
+.err{font-size:.88rem;background:#3a1a1a;color:#f6c1c1;border-radius:10px;padding:10px 12px;margin-bottom:14px;line-height:1.45}
+.ok{width:52px;height:52px;margin-bottom:20px;display:block}
+.ok circle{fill:var(--card);stroke:var(--or);stroke-width:2}
+.ok path{fill:none;stroke:var(--or);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:dr .5s .2s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+[hidden]{display:none !important}
+@media (prefers-reduced-motion:reduce){.ok path{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
+<header class="top"><span class="wm">TECHNIK<b>-HOME</b></span><span class="step" id="step">Étape 1 sur 2</span></header>
 <main>
-  <a href="/" class="logo">TECHNIK<span>-HOME</span></a>
-  <div class="card">
-    <div id="content">
-      <h1>📷 Photo de la plaque signalétique</h1>
-      <p class="sub">Prenez une photo ou choisissez-la dans votre galerie — elle apparaîtra automatiquement sur votre réservation en cours.</p>
+  <section id="v-home">
+    <p class="ey">Envoi de photo</p>
+    <h1>Photographiez la plaque signalétique</h1>
+    <p class="sub">La photo s'affichera sur votre ordinateur, dans votre demande de rendez-vous.</p>
+    <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><span><b>Étiquette dans le cadre</b>Modèle et numéro de série lisibles</span></div>
+    <label class="btn p" for="in-camera">Prendre une photo</label>
+    <input type="file" id="in-camera" accept="image/*" capture="environment" hidden>
+    <label class="btn s" for="in-gallery">Choisir dans la galerie</label>
+    <input type="file" id="in-gallery" accept="image/*" hidden>
+    <p class="err" id="e-home" role="alert" hidden></p>
+  </section>
 
-      <div id="choice-buttons">
-        <label class="upload-btn" for="photo-camera-input">📷 Prendre une photo</label>
-        <input type="file" id="photo-camera-input" accept="image/*" capture="environment">
+  <section id="v-preview" hidden>
+    <p class="ey">Vérification</p>
+    <h1>Cette photo est-elle lisible ?</h1>
+    <p class="sub">Le modèle et le numéro de série doivent se lire facilement.</p>
+    <img class="pv" id="pv" alt="Aperçu de la photo de la plaque">
+    <p class="err" id="e-send" role="alert" hidden></p>
+    <button type="button" class="btn p" id="send">Envoyer la photo</button>
+    <button type="button" class="btn s" id="retake">Reprendre</button>
+  </section>
 
-        <label class="upload-btn" for="photo-gallery-input" style="background:var(--card-bg);border:1px solid var(--orange);color:var(--white);">🖼️ Choisir dans la galerie</label>
-        <input type="file" id="photo-gallery-input" accept="image/*">
-      </div>
+  <section id="v-done" hidden>
+    <svg class="ok" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M16 27 l8 8 13-17"/></svg>
+    <p class="ey">Terminé</p>
+    <h1>Photo envoyée</h1>
+    <p class="sub">Elle s'affiche maintenant sur votre ordinateur. Vous pouvez fermer cette page.</p>
+  </section>
 
-      <img id="preview" alt="Aperçu">
-      <button id="delete-btn" style="display:none;width:100%;background:transparent;border:1px solid var(--red);color:var(--red);border-radius:12px;padding:0.8rem;font-size:0.9rem;cursor:pointer;margin-top:0.6rem;">🗑️ Supprimer et reprendre</button>
-      <div id="status"></div>
-    </div>
-  </div>
+  <section id="v-bad" hidden>
+    <p class="ey">Lien non valide</p>
+    <h1>Ce lien ne fonctionne plus</h1>
+    <p class="sub">Retournez sur votre ordinateur et scannez de nouveau le code affiché sur la page de réservation.</p>
+  </section>
 </main>
-
 <script>
 const SUPABASE_URL = 'https://gzrqkapwjwlwkvwtykfi.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_EKs2eR3Du9MYSnUgeTFtBQ_vnOOFqHt';
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const code = new URLSearchParams(location.search).get('code') || '';
+const $ = id => document.getElementById(id);
+let photo = null, sb = null;
+try{ sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }catch(e){}
 
-const params = new URLSearchParams(window.location.search);
-const code = params.get('code');
-
-if(!code){
-  document.getElementById('content').innerHTML = '<div class="state-message error">Lien invalide. Retournez sur la page de réservation et réessayez.</div>';
+function show(name){
+  ['home','preview','done','bad'].forEach(n => { $('v-' + n).hidden = (n !== name); });
+  $('step').textContent = name === 'home' ? 'Étape 1 sur 2' : (name === 'bad' ? '' : 'Étape 2 sur 2');
+  window.scrollTo(0, 0);
 }
-
 function resizeImage(file, maxDim = 1200, quality = 0.75){
   return new Promise((resolve, reject) => {
-    const img = new Image();
-    const reader = new FileReader();
+    const img = new Image(), reader = new FileReader();
     reader.onload = () => {
       img.onload = () => {
-        let { width, height } = img;
-        if(width > height && width > maxDim){
-          height = Math.round(height * (maxDim / width));
-          width = maxDim;
-        } else if(height > maxDim){
-          width = Math.round(width * (maxDim / height));
-          height = maxDim;
-        }
-        const canvasEl = document.createElement('canvas');
-        canvasEl.width = width;
-        canvasEl.height = height;
-        const cctx = canvasEl.getContext('2d');
-        cctx.drawImage(img, 0, 0, width, height);
-        resolve(canvasEl.toDataURL('image/jpeg', quality));
+        let w = img.width, h = img.height;
+        if(w > h && w > maxDim){ h = Math.round(h * (maxDim / w)); w = maxDim; }
+        else if(h > maxDim){ w = Math.round(w * (maxDim / h)); h = maxDim; }
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(c.toDataURL('image/jpeg', quality));
       };
-      img.onerror = reject;
-      img.src = reader.result;
+      img.onerror = reject; img.src = reader.result;
     };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
+    reader.onerror = reject; reader.readAsDataURL(file);
   });
 }
-
-document.getElementById('photo-camera-input')?.addEventListener('change', (e) => handlePhotoSelected(e));
-document.getElementById('photo-gallery-input')?.addEventListener('change', (e) => handlePhotoSelected(e));
-
-async function handlePhotoSelected(e){
-  const file = e.target.files[0];
-  if(!file || !code) return;
-
-  const statusEl = document.getElementById('status');
-  statusEl.innerHTML = '<div class="state-message">Envoi en cours…</div>';
-
+async function choisir(e){
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if(!f) return;
+  $('e-home').hidden = true;
   try{
-    const dataUrl = await resizeImage(file);
-    document.getElementById('preview').src = dataUrl;
-    document.getElementById('preview').style.display = 'block';
-    document.getElementById('choice-buttons').style.display = 'none';
-    document.getElementById('delete-btn').style.display = 'block';
-
-    const { error } = await sb.from('plaque_photos_temp').upsert({ code, photo_base64: dataUrl }, { onConflict: 'code' });
-    if(error) throw error;
-
-    statusEl.innerHTML = '<div class="state-message success">✅ Photo envoyée ! Elle est déjà visible sur votre réservation, vous pouvez fermer cette page.</div>';
+    photo = await resizeImage(f);
+    $('pv').src = photo; $('e-send').hidden = true;
+    show('preview');
   }catch(err){
-    console.error(err);
-    statusEl.innerHTML = '<div class="state-message error">Une erreur est survenue, merci de réessayer.</div>';
+    $('e-home').textContent = "Cette photo n'a pas pu être lue. Essayez-en une autre.";
+    $('e-home').hidden = false;
   }
 }
-
-document.getElementById('delete-btn')?.addEventListener('click', async () => {
-  if(!code) return;
-  const statusEl = document.getElementById('status');
+$('in-camera').addEventListener('change', choisir);
+$('in-gallery').addEventListener('change', choisir);
+$('retake').addEventListener('click', () => { photo = null; show('home'); });
+$('send').addEventListener('click', async () => {
+  if(!photo || !sb) return;
+  const b = $('send'); b.disabled = true; b.textContent = 'Envoi en cours…'; $('e-send').hidden = true;
   try{
-    await sb.from('plaque_photos_temp').delete().eq('code', code);
-  }catch(err){ console.error('Erreur suppression :', err); }
-
-  document.getElementById('preview').style.display = 'none';
-  document.getElementById('preview').src = '';
-  document.getElementById('delete-btn').style.display = 'none';
-  document.getElementById('choice-buttons').style.display = 'block';
-  document.getElementById('photo-camera-input').value = '';
-  document.getElementById('photo-gallery-input').value = '';
-  statusEl.innerHTML = '';
+    let r = await sb.from('plaque_photos_temp').upsert({ code: code, photo_base64: photo }, { onConflict: 'code' });
+    if(r.error){ r = await sb.from('plaque_photos_temp').insert({ code: code, photo_base64: photo }); }
+    if(r.error) throw r.error;
+    show('done');
+  }catch(err){
+    console.error('Erreur envoi photo :', err);
+    $('e-send').textContent = "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez.";
+    $('e-send').hidden = false;
+  }
+  b.disabled = false; b.textContent = 'Envoyer la photo';
 });
+if(!/^PLQ[A-Za-z0-9]+$/.test(code) || !sb) show('bad'); else show('home');
 </script>
 </body>
 </html>
