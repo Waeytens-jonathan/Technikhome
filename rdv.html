@@ -368,6 +368,12 @@ header.site{grid-template-columns:auto 1fr}
   .pq-ctl{display:flex;gap:8px;flex-wrap:wrap}
   .pq-btn{background:transparent;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;font-size:.82rem;cursor:pointer;font-family:inherit}
   .pq-btn:hover{border-color:var(--orange)}
+  .pq-under{position:absolute;left:0;top:0;transform:translate(-50%,-50%) scale(calc(1 / var(--s)));display:flex;flex-direction:column;align-items:center;gap:3px;opacity:0;transition:opacity .5s .3s}
+  .pq-mk.on .pq-under{opacity:1}
+  .pq-under svg{animation:pqbob2 1.2s ease-in-out infinite}
+  @keyframes pqbob2{50%{transform:translateY(-6px)}}
+  .pq-ulab{background:#fff;border:1.5px dashed var(--orange);border-radius:7px;padding:5px 12px;font-size:11px;line-height:1.35;color:#2c2c2c;text-align:center;white-space:nowrap}
+  .pq-ulab b{display:block;font-weight:700}
   @media (prefers-reduced-motion:reduce){.pq-cam,.pq-in{transition:none}}
 
   /* ===== Bloc photo de la plaque ===== */
@@ -1468,13 +1474,17 @@ const PQ = (function(){
       { t:'Montant droit de la niche (porte ouverte)', pts:[{x:66.4,y:45.8}] },
       { t:'Encadrement, côté charnière', pts:[{x:35.7,y:63.7}] },
       { t:'Tranche de la porte', pts:[{x:56.9,y:75.3}] } ] },
+    plaque: { n:'Plaque de cuisson', img:'img/plaque-cuisson.webp', steps:[
+      { t:'Coupez le courant de la plaque (disjoncteur)' },
+      { t:'Elle est collée sous la plaque : regardez par le meuble ou le tiroir du dessous', under:{x:50,y:90} },
+      { t:'Pas accessible ? Ne forcez pas : laissez-moi la chercher à mon passage, pour ne pas abîmer la plaque' } ] },
     frigo: { n:'Frigo / congélateur', img:'img/plaque-frigo.webp', steps:[
       { t:'Parois gauche ou droite, à l\u2019intérieur', pts:[{x:35.6,y:35.5},{x:64.4,y:35.5}], zoom:1.7 },
       { t:'Derrière les bacs à légumes, côté gauche ou droit', pts:[{x:36.8,y:43.5},{x:63.2,y:43.5}], zoom:1.7 },
       { t:'Ou derrière le frigo, au dos', back:{x:86,y:15} } ] }
   };
-  const keys = ['ll','sl','lv','four','frigo'];
-  const MAP = { 'Lave-linge':'ll', 'Sèche-linge':'sl', 'Lave-vaisselle':'lv', 'Four':'four', 'Réfrigérateur / Congélateur':'frigo' };
+  const keys = ['ll','sl','lv','four','plaque','frigo'];
+  const MAP = { 'Lave-linge':'ll', 'Sèche-linge':'sl', 'Lave-vaisselle':'lv', 'Four':'four', 'Plaques de cuisson':'plaque', 'Réfrigérateur / Congélateur':'frigo' };
   let cur = 'll', idx = -1, timer = null, playing = true, built = false;
   const $ = id => document.getElementById(id);
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1488,13 +1498,14 @@ const PQ = (function(){
     $('pq-title').textContent = d.n;
     let h = '<img src="' + d.img + '" alt="' + esc(d.n) + '" width="900" height="900">';
     d.steps.forEach((st, i) => {
-      const pts = st.back ? [st.back] : st.pts;
+      const pts = st.back ? [st.back] : (st.pts || []);
       pts.forEach((p, j) => {
         h += '<div class="pq-mk' + (st.back ? ' back' : '') + '" data-i="' + i + '" style="left:' + p.x + '%;top:' + p.y + '%"><div class="pq-in">' +
           (st.back ? '<svg class="pq-arrow" viewBox="0 0 56 56" aria-hidden="true"><path d="M50 6 L12 44 M12 44 L12 26 M12 44 L30 44" fill="none" stroke="#f5a623" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '<span class="pq-ring"></span><span class="pq-dot" style="animation-delay:' + (.5 + i * .25) + 's">' + (i + 1) + '</span>') +
           '<span class="pq-tag' + (j === 0 ? ' first' : '') + '">' + esc(st.t) + '</span></div></div>';
       });
     });
+    d.steps.forEach((st, i) => { if(st.under) h += '<div class="pq-mk" data-i="' + i + '" style="left:' + st.under.x + '%;top:' + st.under.y + '%"><div class="pq-under"><svg viewBox="0 0 24 30" width="20" height="26" aria-hidden="true"><path d="M12 28 V6 M4 13 L12 5 L20 13" fill="none" stroke="#f5a623" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="pq-ulab"><b>Plaque signalétique</b>MOD / S/N</div></div></div>'; });
     $('pq-cam').innerHTML = h;
     $('pq-steps').innerHTML = d.steps.map((st, i) => '<li><button type="button" class="pq-st" data-i="' + i + '"><span class="n">' + (st.back ? '?' : i + 1) + '</span><span>' + esc(st.t) + '</span><span class="bar"></span></button></li>').join('');
     document.querySelectorAll('.pq-st').forEach(b => b.addEventListener('click', () => { playing = false; sync(); go(+b.dataset.i); }));
@@ -1504,7 +1515,7 @@ const PQ = (function(){
   function view(i){
     idx = i; const st = D[cur].steps[i];
     const W = $('pq-stage').clientWidth; let s = 1, tx = 0, ty = 0;
-    if(st && !st.back){
+    if(st && !st.back && st.pts){
       s = st.zoom || 2.3;
       const cx = st.pts.reduce((a, p) => a + p.x, 0) / st.pts.length, cy = st.pts.reduce((a, p) => a + p.y, 0) / st.pts.length;
       tx = Math.min(0, Math.max(W * (1 - s), W * (.5 - cx / 100 * s)));
@@ -1513,7 +1524,7 @@ const PQ = (function(){
     const cam = $('pq-cam'); cam.style.setProperty('--s', s); cam.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
     cam.querySelectorAll('.pq-mk').forEach(m => m.classList.toggle('on', +m.dataset.i === i));
     document.querySelectorAll('.pq-st').forEach(b => { const on = +b.dataset.i === i; b.setAttribute('aria-current', on); const bar = b.querySelector('.bar'); bar.classList.remove('run'); if(on && playing){ void bar.offsetWidth; bar.style.setProperty('--dur', '3.4s'); bar.classList.add('run'); } });
-    const card = $('pq-card'), show = st && !st.back; card.hidden = !show; if(show){ card.style.animation = 'none'; void card.offsetWidth; card.style.animation = ''; }
+    const card = $('pq-card'), show = st && !st.back && st.pts; card.hidden = !show; if(show){ card.style.animation = 'none'; void card.offsetWidth; card.style.animation = ''; }
   }
   function go(i){ clearTimeout(timer); view(i); }
   function next(){ const n = D[cur].steps.length, i = idx + 1; if(i >= n){ view(-1); timer = setTimeout(next, 2000); return; } view(i); timer = setTimeout(next, 3600); }
@@ -1535,7 +1546,7 @@ const PQ = (function(){
 (function(){
   const sel = document.getElementById('appareil'), t = document.getElementById('pp-where-t');
   if(!sel || !t) return;
-  const NOMS = { 'Lave-linge':'mon lave-linge', 'Sèche-linge':'mon sèche-linge', 'Lave-vaisselle':'mon lave-vaisselle', 'Four':'mon four', 'Plaques de cuisson':'ma plaque de cuisson', 'Réfrigérateur / Congélateur':'mon frigo', 'TV / Audiovisuel':'ma télé' };
+  const NOMS = { 'Lave-linge':'mon lave-linge', 'Sèche-linge':'mon sèche-linge', 'Lave-vaisselle':'mon lave-vaisselle', 'Four':'mon four', 'Plaques de cuisson':'ma table de cuisson', 'Réfrigérateur / Congélateur':'mon frigo', 'TV / Audiovisuel':'ma télé' };
   const maj = () => { const n = NOMS[sel.value]; t.textContent = n ? 'Où est la plaque de ' + n + ' ?' : 'Où trouver la plaque signalétique ?'; };
   sel.addEventListener('change', maj); maj();
 })();
