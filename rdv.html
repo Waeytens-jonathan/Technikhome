@@ -467,7 +467,8 @@ header.site{grid-template-columns:auto 1fr}
         </div>
         <div class="field">
           <label for="email">Email</label>
-          <input type="email" id="email" placeholder="votre@email.fr" required autocomplete="email">
+          <input type="email" id="email" placeholder="votre@email.fr" required autocomplete="email" aria-describedby="confirm-mail-notice">
+          <small id="confirm-mail-notice" style="display:none;margin-top:0.35rem;font-size:0.8rem;line-height:1.4;font-weight:400;color:var(--gray);">Vous recevrez un email avec un bouton de confirmation : cliquez dessus dans les <span id="confirm-mail-delai">30</span> minutes pour valider votre rendez-vous.</small>
         </div>
       </div>
       <div class="field">
@@ -678,6 +679,13 @@ async function loadAgendaConfig(){
       quotaAMSam:    data.quota_am_sam   ?? 2,
       joursBlockes:  data.jours_bloques  || []
     };
+    // Avertissement : une confirmation par email sera demandée (réglage CR-Tech)
+    if(data.confirmation_email_active === true){
+      const nb = document.getElementById('confirm-mail-notice');
+      const dl = document.getElementById('confirm-mail-delai');
+      if(dl) dl.textContent = String(data.confirmation_delai_min || 30);
+      if(nb) nb.style.display = 'block';
+    }
     // Les dates de la bannière de fermeture bloquent aussi le calendrier (jours ouverts hors période restent réservables)
     if(data.banniere_active && (data.banniere_date_debut || data.banniere_date_fin)){
       agendaCfg.joursBlockes = agendaCfg.joursBlockes.concat([{ debut: data.banniere_date_debut || '0000-01-01', fin: data.banniere_date_fin || '9999-12-31' }]);
