@@ -1579,10 +1579,13 @@ const PQ = (function(){
     frigo: { n:'Frigo / congélateur', img:'img/plaque-frigo.webp', steps:[
       { t:'Parois gauche ou droite, à l\u2019intérieur', pts:[{x:35.6,y:35.5},{x:64.4,y:35.5}], zoom:1.7 },
       { t:'Derrière les bacs à légumes, côté gauche ou droit', pts:[{x:36.8,y:43.5},{x:63.2,y:43.5}], zoom:1.7 },
-      { t:'Ou derrière le frigo, au dos', back:{x:86,y:15} } ] }
+      { t:'Ou derrière le frigo, au dos', back:{x:86,y:15} } ] },
+    tv: { n:'Télévision', img:'img/plaque-tv.webp', steps:[
+      { t:'Débranchez le téléviseur avant de regarder à l\u2019arrière' },
+      { t:'L\u2019étiquette est toujours au dos du téléviseur, souvent près des branchements', back:{x:81,y:38} } ] }
   };
-  const keys = ['ll','sl','lv','four','plaque','frigo'];
-  const MAP = { 'Lave-linge':'ll', 'Sèche-linge':'sl', 'Lave-vaisselle':'lv', 'Four':'four', 'Plaques de cuisson':'plaque', 'Réfrigérateur / Congélateur':'frigo' };
+  const keys = ['ll','sl','lv','four','plaque','frigo','tv'];
+  const MAP = { 'Lave-linge':'ll', 'Sèche-linge':'sl', 'Lave-vaisselle':'lv', 'Four':'four', 'Plaques de cuisson':'plaque', 'Réfrigérateur / Congélateur':'frigo', 'TV / Audiovisuel':'tv' };
   let cur = 'll', idx = -1, timer = null, playing = true, built = false;
   const $ = id => document.getElementById(id);
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
