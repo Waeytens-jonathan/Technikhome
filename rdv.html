@@ -322,6 +322,53 @@ header.site{grid-template-columns:auto 1fr}
   label[for="plaque-file-input"], #plaque-open-qr-btn, label[for="plaque-camera-input"], label[for="plaque-gallery-input"] {
     text-transform: none !important; letter-spacing: 0 !important; font-family: 'DM Sans', sans-serif !important; font-size: 1rem !important; font-weight: 600 !important; color: #0D1B2A !important; text-align: center; cursor: pointer; border: 1.5px solid #9AA6B5 !important; background: #fff !important; transition: border-color .15s, background .15s; }
   label[for="plaque-file-input"]:hover, #plaque-open-qr-btn:hover, label[for="plaque-camera-input"]:hover, label[for="plaque-gallery-input"]:hover { border-color: var(--orange) !important; background: #FFF4DE !important; }
+
+  /* ===== Aide plaque signalétique (visite animée) ===== */
+  .pq-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pq-chip{background:var(--bg-dark);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:8px 14px;font-size:.85rem;cursor:pointer;font-family:inherit}
+  .pq-chip[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#2b1a00;font-weight:700}
+  .pq-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+  @media(max-width:700px){.pq-grid{grid-template-columns:minmax(0,1fr)}}
+  .pq-stage{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:14px;background:#fff;border:1px solid var(--border)}
+  .pq-cam{position:absolute;inset:0;transform-origin:0 0;transition:transform 1.1s cubic-bezier(.55,0,.2,1);--s:1;will-change:transform}
+  .pq-cam img{width:100%;height:100%;display:block;animation:pqfade .6s both}
+  @keyframes pqfade{from{opacity:0;transform:scale(.97)}}
+  .pq-mk{position:absolute;width:0;height:0}
+  .pq-in{position:absolute;left:0;top:0;transform:scale(calc(1 / var(--s)));transform-origin:0 0;transition:transform 1.1s cubic-bezier(.55,0,.2,1)}
+  .pq-dot{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:var(--orange);border:3px solid #fff;color:#2b1a00;font:700 12px/20px 'DM Sans',sans-serif;text-align:center;animation:pqpop .5s cubic-bezier(.3,1.6,.5,1) both;box-shadow:0 0 0 1px rgba(13,27,42,.35)}
+  .pq-ring{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;border:2.5px solid var(--orange);animation:pqring 1.8s ease-out infinite;opacity:0}
+  .pq-mk.on .pq-ring{opacity:1}.pq-mk:not(.on) .pq-dot{filter:saturate(.55);opacity:.8}
+  @keyframes pqpop{from{opacity:0;transform:scale(.1)}}
+  @keyframes pqring{from{transform:scale(.7);opacity:.95}to{transform:scale(2.6);opacity:0}}
+  .pq-tag{position:absolute;left:0;bottom:22px;transform:translateX(-50%);background:#0d1b2a;color:#fff;font-size:12px;line-height:1.25;padding:5px 9px;border-radius:7px;white-space:normal;width:max-content;max-width:170px;text-align:center;opacity:0;transition:opacity .4s .5s}
+  .pq-mk.on .pq-tag.first{opacity:1}
+  .pq-arrow{position:absolute;left:-2px;top:-52px;width:56px;height:56px;animation:pqbob 1.2s ease-in-out infinite}
+  @keyframes pqbob{50%{transform:translate(-7px,7px)}}
+  .pq-mk.back .pq-tag{left:-10px;bottom:auto;top:-62px;transform:translateX(-100%);white-space:normal;width:150px;text-align:right}
+  .pq-card{position:absolute;right:10px;bottom:10px;width:168px;background:#fff;border:1px solid #c9ced6;border-radius:8px;padding:7px 9px;color:#2c2c2c;font-size:10.5px;line-height:1.4;animation:pqrise .5s both;overflow:hidden}
+  .pq-card[hidden]{display:none}
+  @keyframes pqrise{from{opacity:0;transform:translateY(14px)}}
+  .pq-bars{height:16px;margin:3px 0 4px;position:relative;background:repeating-linear-gradient(90deg,#2c2c2c 0 2px,#fff 2px 4px,#2c2c2c 4px 5px,#fff 5px 8px,#2c2c2c 8px 11px,#fff 11px 12px)}
+  .pq-scan{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--orange);animation:pqscan 1.6s .6s ease-in-out infinite alternate both}
+  @keyframes pqscan{from{left:0}to{left:calc(100% - 2px)}}
+  .pq-mod{background:#fdebc8;color:#4a2c00;font-weight:700;border-radius:3px;padding:0 3px;animation:pqglow 1.5s ease-in-out infinite}
+  @keyframes pqglow{50%{box-shadow:0 0 0 3px rgba(245,166,35,.5)}}
+  .pq-side{display:flex;flex-direction:column;gap:10px}
+  .pq-title{font-size:1.15rem;font-weight:700;color:var(--text)}
+  .pq-steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+  .pq-st{display:flex;gap:10px;align-items:center;background:var(--bg-dark);border:1px solid var(--border);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:.9rem;position:relative;overflow:hidden;color:var(--text);text-align:left;font-family:inherit;width:100%}
+  .pq-st .n{flex:0 0 24px;height:24px;border-radius:50%;background:#8795a8;color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .pq-st[aria-current=true]{border-color:var(--orange);background:#fff}
+  .pq-st[aria-current=true] .n{background:var(--orange);color:#2b1a00}
+  .pq-st .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--orange);width:0}
+  .pq-st[aria-current=true] .bar.run{animation:pqbar var(--dur,3s) linear both}
+  @keyframes pqbar{to{width:100%}}
+  .pq-tip{background:var(--bg-dark);border-radius:12px;padding:10px 12px;font-size:.82rem;color:var(--gray)}
+  .pq-tip b{color:var(--text)}
+  .pq-ctl{display:flex;gap:8px;flex-wrap:wrap}
+  .pq-btn{background:transparent;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;font-size:.82rem;cursor:pointer;font-family:inherit}
+  .pq-btn:hover{border-color:var(--orange)}
+  @media (prefers-reduced-motion:reduce){.pq-cam,.pq-in{transition:none}}
 </style>
 </head>
 <body style="background:#E9EDF2">
@@ -539,37 +586,25 @@ header.site{grid-template-columns:auto 1fr}
 </footer>
 
 <div id="astuces-plaque-modal" style="display:none;position:fixed;inset:0;background:rgba(13,27,42,0.6);z-index:9999;align-items:center;justify-content:center;padding:1.2rem;overflow-y:auto;">
-  <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:1.6rem;max-width:460px;width:100%;max-height:85vh;overflow-y:auto;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;">
-      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.02em;margin:0;color:var(--orange);">Où trouver la plaque signalétique ?</h3>
-      <button type="button" id="astuces-plaque-close-btn" style="background:transparent;border:none;color:var(--gray);font-size:1.3rem;cursor:pointer;line-height:1;flex-shrink:0;">✕</button>
+  <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:1.4rem;max-width:860px;width:100%;max-height:92vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.02em;margin:0;color:var(--orange);">Où trouver la plaque signalétique ?</h3>
+      <button type="button" id="astuces-plaque-close-btn" aria-label="Fermer" style="background:transparent;border:none;color:var(--gray);font-size:1.3rem;cursor:pointer;line-height:1;flex-shrink:0;">✕</button>
     </div>
-    <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1.2rem;">Pas besoin d'une photo parfaite — juste lisible. Voici où la chercher selon votre appareil :</p>
-
-    <div style="display:flex;flex-direction:column;gap:0.9rem;">
-      <div style="background:var(--bg-dark,#0d1b2a);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;">
-        <div style="font-weight:600;margin-bottom:0.3rem;">🧺 Lave-linge</div>
-        <div style="font-size:0.85rem;color:var(--gray);">Rebord intérieur de la porte, ou tout autour du hublot.</div>
+    <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem;">Pas besoin d'une photo parfaite, tant qu'elle est lisible. Choisissez votre appareil :</p>
+    <div class="pq-chips" id="pq-chips" role="group" aria-label="Appareil"></div>
+    <div class="pq-grid">
+      <div class="pq-stage" id="pq-stage"><div class="pq-cam" id="pq-cam"></div>
+        <div class="pq-card" id="pq-card" hidden><b>Plaque signalétique</b><div class="pq-bars"><span class="pq-scan"></span></div>Modèle : <span class="pq-mod">MOD WAT28440FF</span><br>N° de série : S/N 4521 0087 9</div>
       </div>
-      <div style="background:var(--bg-dark,#0d1b2a);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;">
-        <div style="font-weight:600;margin-bottom:0.3rem;">🍽️ Lave-vaisselle</div>
-        <div style="font-size:0.85rem;color:var(--gray);">Sur un rebord de la porte (gauche, droite ou haut), porte ouverte.</div>
-      </div>
-      <div style="background:var(--bg-dark,#0d1b2a);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;">
-        <div style="font-weight:600;margin-bottom:0.3rem;">🌀 Sèche-linge</div>
-        <div style="font-size:0.85rem;color:var(--gray);">Intérieur de la porte, pourtour du hublot, ou à l'arrière de l'appareil.</div>
-      </div>
-      <div style="background:var(--bg-dark,#0d1b2a);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;">
-        <div style="font-weight:600;margin-bottom:0.3rem;">🔥 Four</div>
-        <div style="font-size:0.85rem;color:var(--gray);">Rebord de la porte ou encadrement de la niche, porte ouverte.</div>
-      </div>
-      <div style="background:var(--bg-dark,#0d1b2a);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;">
-        <div style="font-weight:600;margin-bottom:0.3rem;">🧊 Réfrigérateur / Congélateur</div>
-        <div style="font-size:0.85rem;color:var(--gray);">À l'intérieur, paroi latérale ou fond, près du bac à légumes — ou à l'arrière.</div>
+      <div class="pq-side">
+        <div class="pq-title" id="pq-title"></div>
+        <ul class="pq-steps" id="pq-steps"></ul>
+        <div class="pq-tip"><b>À quoi ça ressemble ?</b> Une étiquette blanche ou argentée avec un code-barres, le modèle (MOD) et le numéro de série (S/N).</div>
+        <div class="pq-ctl"><button type="button" class="pq-btn" id="pq-ov">Vue d'ensemble</button><button type="button" class="pq-btn" id="pq-pl">Pause</button></div>
       </div>
     </div>
-
-    <p style="font-size:0.8rem;color:var(--gray);margin-top:1.2rem;margin-bottom:0;">Toujours introuvable ? Les infos sont aussi souvent sur la notice ou la facture d'achat — ou laissez ce champ vide, on s'en occupera sur place.</p>
+    <p style="font-size:0.8rem;color:var(--gray);margin-top:1rem;margin-bottom:0;">Toujours introuvable ? Les infos sont aussi souvent sur la notice ou la facture d'achat, ou laissez ce champ vide : je m'en occupe à mon passage.</p>
   </div>
 </div>
 <div id="plaque-qr-modal" style="display:none;position:fixed;inset:0;background:rgba(13,27,42,0.6);z-index:9999;align-items:center;justify-content:center;padding:1.2rem;">
@@ -1391,21 +1426,100 @@ document.getElementById('plaque-qr-close-btn')?.addEventListener('click', () => 
   document.getElementById('plaque-qr-modal').style.display = 'none';
 });
 
+// --- Aide plaque signalétique : visite animée (illustrations + points) ---
+const PQ = (function(){
+  const LL = { n:'Lave-linge', img:'img/plaque-ll.webp', steps:[
+    { t:'Rebord intérieur de la porte (porte ouverte)', pts:[{x:21.8,y:38.2}] },
+    { t:'Tout autour du hublot', pts:[{x:46.5,y:37.1}] },
+    { t:'Sinon, au dos de l\u2019appareil, en haut', back:{x:87.9,y:21.7} } ] };
+  const D = {
+    ll: LL,
+    sl: { n:'Sèche-linge', img:'img/plaque-sl.webp', steps:[
+      { t:'Rebord intérieur de la porte (porte ouverte)', pts:[{x:21.0,y:31.5}] },
+      { t:'Tout autour du hublot', pts:[{x:46.9,y:32.0}] },
+      { t:'Sinon, au dos de l\u2019appareil, en haut', back:{x:88,y:17.2} } ] },
+    lv: { n:'Lave-vaisselle', img:'img/plaque-lv.webp', steps:[
+      { t:'Tranche de la porte, côté gauche (porte ouverte)', pts:[{x:20.0,y:75.2}] },
+      { t:'Tranche de la porte, côté droit', pts:[{x:52.6,y:75.7}] },
+      { t:'Sinon, au dos de l\u2019appareil, en haut', back:{x:82.1,y:26.4} } ] },
+    four: { n:'Four', img:'img/plaque-four.webp', steps:[
+      { t:'Montant droit de la niche (porte ouverte)', pts:[{x:66.4,y:45.8}] },
+      { t:'Encadrement, côté charnière', pts:[{x:35.7,y:63.7}] },
+      { t:'Tranche de la porte', pts:[{x:56.9,y:75.3}] } ] },
+    frigo: { n:'Frigo / congélateur', img:'img/plaque-frigo.webp', steps:[
+      { t:'Parois gauche ou droite, à l\u2019intérieur', pts:[{x:35.6,y:35.5},{x:64.4,y:35.5}], zoom:1.7 },
+      { t:'Derrière les bacs à légumes, côté gauche ou droit', pts:[{x:36.8,y:43.5},{x:63.2,y:43.5}], zoom:1.7 },
+      { t:'Ou derrière le frigo, au dos', back:{x:86,y:11} } ] }
+  };
+  const keys = ['ll','sl','lv','four','frigo'];
+  const MAP = { 'Lave-linge':'ll', 'Sèche-linge':'sl', 'Lave-vaisselle':'lv', 'Four':'four', 'Réfrigérateur / Congélateur':'frigo' };
+  let cur = 'll', idx = -1, timer = null, playing = true, built = false;
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function chips(){
+    const box = $('pq-chips'); if(box.children.length) return;
+    keys.forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pq-chip'; b.textContent = D[k].n; b.dataset.k = k; b.addEventListener('click', () => { cur = k; playing = !matchMedia('(prefers-reduced-motion: reduce)').matches; build(); }); box.appendChild(b); });
+  }
+  function build(){
+    const d = D[cur];
+    document.querySelectorAll('.pq-chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === cur));
+    $('pq-title').textContent = d.n;
+    let h = '<img src="' + d.img + '" alt="' + esc(d.n) + '" width="900" height="900">';
+    d.steps.forEach((st, i) => {
+      const pts = st.back ? [st.back] : st.pts;
+      pts.forEach((p, j) => {
+        h += '<div class="pq-mk' + (st.back ? ' back' : '') + '" data-i="' + i + '" style="left:' + p.x + '%;top:' + p.y + '%"><div class="pq-in">' +
+          (st.back ? '<svg class="pq-arrow" viewBox="0 0 56 56" aria-hidden="true"><path d="M50 6 L12 44 M12 44 L12 26 M12 44 L30 44" fill="none" stroke="#f5a623" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '<span class="pq-ring"></span><span class="pq-dot" style="animation-delay:' + (.5 + i * .25) + 's">' + (i + 1) + '</span>') +
+          '<span class="pq-tag' + (j === 0 ? ' first' : '') + '">' + esc(st.t) + '</span></div></div>';
+      });
+    });
+    $('pq-cam').innerHTML = h;
+    $('pq-steps').innerHTML = d.steps.map((st, i) => '<li><button type="button" class="pq-st" data-i="' + i + '"><span class="n">' + (st.back ? '?' : i + 1) + '</span><span>' + esc(st.t) + '</span><span class="bar"></span></button></li>').join('');
+    document.querySelectorAll('.pq-st').forEach(b => b.addEventListener('click', () => { playing = false; sync(); go(+b.dataset.i); }));
+    view(-1); clearTimeout(timer); sync();
+    if(playing) timer = setTimeout(next, 1800);
+  }
+  function view(i){
+    idx = i; const st = D[cur].steps[i];
+    const W = $('pq-stage').clientWidth; let s = 1, tx = 0, ty = 0;
+    if(st && !st.back){
+      s = st.zoom || 2.3;
+      const cx = st.pts.reduce((a, p) => a + p.x, 0) / st.pts.length, cy = st.pts.reduce((a, p) => a + p.y, 0) / st.pts.length;
+      tx = Math.min(0, Math.max(W * (1 - s), W * (.5 - cx / 100 * s)));
+      ty = Math.min(0, Math.max(W * (1 - s), W * (.5 - cy / 100 * s)));
+    }
+    const cam = $('pq-cam'); cam.style.setProperty('--s', s); cam.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+    cam.querySelectorAll('.pq-mk').forEach(m => m.classList.toggle('on', +m.dataset.i === i));
+    document.querySelectorAll('.pq-st').forEach(b => { const on = +b.dataset.i === i; b.setAttribute('aria-current', on); const bar = b.querySelector('.bar'); bar.classList.remove('run'); if(on && playing){ void bar.offsetWidth; bar.style.setProperty('--dur', '3.4s'); bar.classList.add('run'); } });
+    const card = $('pq-card'), show = st && !st.back; card.hidden = !show; if(show){ card.style.animation = 'none'; void card.offsetWidth; card.style.animation = ''; }
+  }
+  function go(i){ clearTimeout(timer); view(i); }
+  function next(){ const n = D[cur].steps.length, i = idx + 1; if(i >= n){ view(-1); timer = setTimeout(next, 2000); return; } view(i); timer = setTimeout(next, 3600); }
+  function sync(){ $('pq-pl').textContent = playing ? 'Pause' : 'Lecture'; }
+  function open(val){
+    chips(); cur = MAP[val] || cur; playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $('astuces-plaque-modal').style.display = 'flex'; document.body.style.overflow = 'hidden';
+    keys.forEach(k => { const i = new Image(); i.src = D[k].img; });
+    build();
+  }
+  function close(){ clearTimeout(timer); $('astuces-plaque-modal').style.display = 'none'; document.body.style.overflow = ''; }
+  $('pq-ov').addEventListener('click', () => { playing = false; sync(); go(-1); });
+  $('pq-pl').addEventListener('click', () => { playing = !playing; sync(); clearTimeout(timer); if(playing){ timer = setTimeout(next, 600); } else { view(idx); } });
+  window.addEventListener('resize', () => { if($('astuces-plaque-modal').style.display === 'flex') view(idx); });
+  return { open, close };
+})();
+
 document.getElementById('ouvrir-astuces-plaque-btn')?.addEventListener('click', () => {
-  document.getElementById('astuces-plaque-modal').style.display = 'flex';
-  document.body.style.overflow = 'hidden';
+  PQ.open(document.getElementById('appareil')?.value || '');
 });
 
-document.getElementById('astuces-plaque-close-btn')?.addEventListener('click', () => {
-  document.getElementById('astuces-plaque-modal').style.display = 'none';
-  document.body.style.overflow = '';
-});
+document.getElementById('astuces-plaque-close-btn')?.addEventListener('click', () => PQ.close());
 
 document.getElementById('astuces-plaque-modal')?.addEventListener('click', (e) => {
-  if(e.target.id === 'astuces-plaque-modal'){
-    e.target.style.display = 'none';
-    document.body.style.overflow = '';
-  }
+  if(e.target.id === 'astuces-plaque-modal') PQ.close();
+});
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape' && document.getElementById('astuces-plaque-modal')?.style.display === 'flex') PQ.close();
 });
 
 document.getElementById('plaque-delete-btn')?.addEventListener('click', async () => {
