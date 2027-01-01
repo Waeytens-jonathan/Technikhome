@@ -27,7 +27,7 @@
 <div class="topbanner" id="banniere-fermeture"><span id="banniere-fermeture-texte"></span></div>
 
 <header class="site">
-  <a class="brand" href="/"><img src="img/logo.png" alt="Logo Technik-Home"><span class="wm">TECHNIK<b>-HOME</b></span></a>
+  <a class="brand" href="/"><img src="img/logo.webp" alt="Logo Technik-Home" width="80" height="80"><span class="wm">TECHNIK<b>-HOME</b></span></a>
   <a class="mobile-rdv" href="/rdv.html">📅 Prendre RDV</a>
   <nav>
     <a href="/faq.html">FAQ</a>
@@ -100,7 +100,7 @@
 
 <section class="elec" id="electronique">
   <div class="in">
-    <div class="ep"><img src="img/atelier-electronique.jpg" alt="Établi de réparation électronique : oscilloscope, alimentation de laboratoire, loupe binoculaire et carte électronique sur support"></div>
+    <div class="ep"><img src="img/atelier-electronique.webp" width="1152" height="864" loading="lazy" alt="Établi de réparation électronique : oscilloscope, alimentation de laboratoire, loupe binoculaire et carte électronique sur support"></div>
     <div class="et">
       <div class="lbl2">Réparation électronique</div>
       <h2>On répare aussi les cartes électroniques.</h2>
@@ -142,7 +142,7 @@
         </ul>
         <a class="btn lg" href="/rdv.html">Prendre rendez-vous</a>
       </div>
-      <figure class="zim"><img src="img/zone-intervention.jpg" alt="Carte de la zone d'intervention : un rayon de 30 km autour de Lens, avec Béthune, Arras et Lille" loading="lazy"></figure>
+      <figure class="zim"><img src="img/zone-intervention.webp" width="1344" height="756" alt="Carte de la zone d'intervention : un rayon de 30 km autour de Lens, avec Béthune, Arras et Lille" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -185,11 +185,11 @@
     <h2>Pourquoi Technik-Home ?</h2>
     <p class="wd"><strong>Expertise, transparence et éco-responsabilité :</strong><br>on répare plutôt que remplacer.</p>
     <div class="g5">
-      <div class="wi"><img src="img/why_intervention.png" alt=""><div class="wt2">Intervention rapide</div><p>Rapidement après votre contact.</p></div>
-      <div class="wi"><img src="img/why_devis.png" alt=""><div class="wt2">Devis transparent</div><p>On vous explique tout avant d'intervenir. Pas de surprise.</p></div>
-      <div class="wi"><img src="img/why_assurance.png" alt=""><div class="wt2">Assuré</div><p>Assurance professionnelle incluse pour votre sérénité.</p></div>
-      <div class="wi"><img src="img/why_eco.png" alt=""><div class="wt2">Éco-responsable</div><p>Réparer c'est moins cher et meilleur pour la planète.</p></div>
-      <div class="wi"><img src="img/why_marques.png" alt=""><div class="wt2">Toutes marques</div><p>Quelle que soit la marque, on a les compétences.</p></div>
+      <div class="wi"><img src="img/why_intervention.png" alt="" width="60" height="60" loading="lazy"><div class="wt2">Intervention rapide</div><p>Rapidement après votre contact.</p></div>
+      <div class="wi"><img src="img/why_devis.png" alt="" width="60" height="60" loading="lazy"><div class="wt2">Devis transparent</div><p>On vous explique tout avant d'intervenir. Pas de surprise.</p></div>
+      <div class="wi"><img src="img/why_assurance.png" alt="" width="60" height="60" loading="lazy"><div class="wt2">Assuré</div><p>Assurance professionnelle incluse pour votre sérénité.</p></div>
+      <div class="wi"><img src="img/why_eco.png" alt="" width="60" height="60" loading="lazy"><div class="wt2">Éco-responsable</div><p>Réparer c'est moins cher et meilleur pour la planète.</p></div>
+      <div class="wi"><img src="img/why_marques.png" alt="" width="60" height="60" loading="lazy"><div class="wt2">Toutes marques</div><p>Quelle que soit la marque, on a les compétences.</p></div>
     </div>
   </div>
 </section>
@@ -203,10 +203,10 @@
 <script src="site.js"></script>
 <script>
 var R={
- Cuisine:{img:'img/cuisine.jpg',w:1024,h:1024,alt:'Cuisine équipée : réfrigérateur, hotte, plaque de cuisson, four, lave-vaisselle, robot de cuisine et machine à café'},
- Buanderie:{img:'img/buanderie.jpg',w:720,h:1000,alt:'Buanderie : sèche-linge posé sur un lave-linge',max:500},
- Autres:{img:'img/autres.jpg',w:1152,h:864,alt:'Petits appareils : gaufrier, grille-pain, bouilloire, cafetière, centrale vapeur, friteuse à air, aspirateurs et robot aspirateur'},
- Salon:{img:'img/salon.jpg',w:1254,h:1254,alt:'Salon : téléviseur mural, console de jeux, manette et chat'}
+ Cuisine:{img:'img/cuisine.webp',w:1024,h:1024,alt:'Cuisine équipée : réfrigérateur, hotte, plaque de cuisson, four, lave-vaisselle, robot de cuisine et machine à café'},
+ Buanderie:{img:'img/buanderie.webp',w:720,h:1000,alt:'Buanderie : sèche-linge posé sur un lave-linge',max:500},
+ Autres:{img:'img/autres.webp',w:1152,h:864,alt:'Petits appareils : gaufrier, grille-pain, bouilloire, cafetière, centrale vapeur, friteuse à air, aspirateurs et robot aspirateur'},
+ Salon:{img:'img/salon.webp',w:1254,h:1254,alt:'Salon : téléviseur mural, console de jeux, manette et chat'}
 };
 var T={cuisson:70,lavage:70,froid:70,dep2:25};
 function eur(n){return n+' €'}
@@ -348,7 +348,7 @@ var NS='http://www.w3.org/2000/svg',photo=document.getElementById('photo'),list=
 Object.keys(R).forEach(function(k){
   var d=R[k],box=document.createElement('div');box.className='rm';box.hidden=true;
   if(d.max)box.style.maxWidth=d.max+'px';
-  box.innerHTML='<img src="'+d.img+'" alt="'+d.alt+'">';
+  box.innerHTML='<img src="'+d.img+'" alt="'+d.alt+'" loading="lazy">';
   var svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 '+d.w+' '+d.h);svg.setAttribute('preserveAspectRatio','none');box.appendChild(svg);
   var tip=document.createElement('div');tip.className='tip';box.appendChild(tip);
   photo.appendChild(box);rms[k]={box:box,svg:svg,tip:tip,d:d};
