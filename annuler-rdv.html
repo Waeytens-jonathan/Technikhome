@@ -1,271 +1,136 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<link rel="icon" type="image/png" href="data:image/png;base64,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">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Annuler mon rendez-vous – Technik-Home</title>
+<title>Annulation du rendez-vous | Technik-Home</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-  :root {
-    --navy: #0d1b2a;
-    --blue: #1a73c8;
-    --blue-light: #3a9bdc;
-    --orange: #f5a623;
-    --white: #f8f9fb;
-    --gray: #8a97a8;
-    --card-bg: #162233;
-    --border: rgba(255,255,255,0.07);
-    --red: #ff6b6b;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    background: var(--navy);
-    color: var(--white);
-    font-family: 'DM Sans', sans-serif;
-    line-height: 1.6;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem;
-  }
-
-  main {
-    max-width: 460px;
-    width: 100%;
-  }
-
-  .logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 2rem;
-    letter-spacing: 0.05em;
-    text-align: center;
-    margin-bottom: 1.6rem;
-    display: block;
-    color: var(--white);
-    text-decoration: none;
-  }
-  .logo span { color: var(--orange); }
-
-  .card {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 1.8rem;
-  }
-
-  h1 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.7rem;
-    letter-spacing: 0.02em;
-    margin-bottom: 0.8rem;
-  }
-
-  .detail-row {
-    margin-bottom: 0.8rem;
-  }
-  .detail-label {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--gray);
-    margin-bottom: 0.2rem;
-  }
-  .detail-value {
-    font-size: 1rem;
-  }
-
-  .btn-cancel {
-    width: 100%;
-    background: var(--red);
-    color: #fff;
-    border: none;
-    border-radius: 10px;
-    padding: 0.9rem;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 1.2rem;
-    transition: opacity .2s, transform .15s;
-  }
-  .btn-cancel:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
-  .btn-cancel:disabled { opacity: 0.5; cursor: not-allowed; }
-
-  .state-message {
-    text-align: center;
-    color: var(--gray);
-    padding: 1rem 0;
-  }
-  .state-message.success { color: #4ade80; }
-  .state-message.error { color: var(--red); }
-
-  a.back-link {
-    display: block;
-    text-align: center;
-    margin-top: 1.4rem;
-    color: var(--gray);
-    font-size: 0.85rem;
-    text-decoration: none;
-  }
-  a.back-link:hover { color: var(--white); }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b1623;--card:#13273b;--line:#1e3045;--txt:#eef2f7;--mut:#9fb0c3;--or:#f5a623}
+body{background:var(--bg);color:var(--txt);font-family:'DM Sans',system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+.top{padding:16px 20px 14px;border-bottom:1px solid var(--line)}
+.wm{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.08em;line-height:1}
+.wm b{color:var(--or);font-weight:400}
+main{flex:1;width:100%;max-width:460px;margin:0 auto;padding:36px 20px 32px}
+.ey{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:10px;font-weight:700}
+h1{font-size:1.5rem;font-weight:500;line-height:1.25;margin-bottom:12px}
+.sub{font-size:.97rem;color:var(--mut);line-height:1.6}
+.sub a{color:var(--or);text-decoration:none;font-weight:500}
+.ic{width:52px;height:52px;margin-bottom:20px;display:block}
+.ic circle{fill:var(--card);stroke:var(--or);stroke-width:2}
+.ic path{fill:none;stroke:var(--or);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.ok path{stroke-dasharray:40;stroke-dashoffset:40;animation:dr .5s .2s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.wait{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--or);border-radius:50%;animation:sp .8s linear infinite;margin-bottom:20px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:18px 0;font-size:.95rem;line-height:1.6}
+.box b{font-weight:500}
+.btn{display:block;width:100%;text-align:center;font:inherit;font-size:1rem;font-weight:700;padding:14px;border-radius:10px;border:0;cursor:pointer;text-decoration:none;margin-top:10px}
+.btn-or{background:var(--or);color:#0d1b2a}
+.btn-red{background:#c0392b;color:#fff}
+.btn-out{background:transparent;color:var(--txt);border:1px solid var(--mut);font-weight:500}
+.btn[disabled]{opacity:.6;cursor:default}
+.lim{font-size:.85rem;color:var(--mut);line-height:1.5}
+[hidden]{display:none !important}
+@media (prefers-reduced-motion:reduce){.ok path{animation:none;stroke-dashoffset:0}.wait{animation:none}}
 </style>
 </head>
 <body>
-
+<header class="top"><span class="wm">TECHNIK<b>-HOME</b></span></header>
 <main>
-  <a href="/" class="logo">TECHNIK<span>-HOME</span></a>
+  <section id="v-load"><div class="wait" role="status" aria-label="Chargement"></div><p class="sub">Chargement de votre rendez-vous…</p></section>
 
-  <div class="card">
-    <div id="content">
-      <div class="state-message">Chargement de votre rendez-vous…</div>
-    </div>
-  </div>
+  <section id="v-ask" hidden>
+    <p class="ey">Annulation</p>
+    <h1>Annuler ce rendez-vous ?</h1>
+    <div class="box" id="ask-box"></div>
+    <p class="lim" id="ask-lim"></p>
+    <button type="button" class="btn btn-red" id="btn-annuler">Confirmer l'annulation</button>
+    <a class="btn btn-out" href="https://www.technikhome.fr">Garder mon rendez-vous</a>
+    <p class="sub" id="ask-err" style="margin-top:14px;color:#f3a6a0" hidden>L'annulation n'a pas pu aboutir. Merci de m'appeler au <a href="tel:+33759705497">07 59 70 54 97</a>.</p>
+  </section>
 
-  <a href="/" class="back-link">← Retour au site</a>
+  <section id="v-late" hidden>
+    <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M26 15v12l8 5"/></svg>
+    <p class="ey">Délai dépassé</p>
+    <h1>Annulation impossible en ligne</h1>
+    <p class="sub">Votre rendez-vous a lieu dans moins de 24 h. Merci de m'appeler directement, je vous répondrai dès que possible.</p>
+    <a class="btn btn-or" href="tel:+33759705497">Appeler le 07 59 70 54 97</a>
+  </section>
+
+  <section id="v-done" hidden>
+    <svg class="ic ok" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M16 27l8 8 13-17"/></svg>
+    <p class="ey">Annulé</p>
+    <h1>Rendez-vous annulé</h1>
+    <p class="sub" id="done-txt"></p>
+    <a class="btn btn-out" href="https://www.technikhome.fr/rdv.html">Prendre un nouveau rendez-vous</a>
+  </section>
+
+  <section id="v-bad" hidden>
+    <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M19 19l14 14M33 19L19 33"/></svg>
+    <p class="ey">Lien invalide</p>
+    <h1>Ce lien ne fonctionne plus</h1>
+    <p class="sub">Pour modifier ou annuler votre rendez-vous, appelez le <a href="tel:+33759705497">07 59 70 54 97</a>.</p>
+  </section>
 </main>
-
 <script>
 const SUPABASE_URL = 'https://gzrqkapwjwlwkvwtykfi.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_EKs2eR3Du9MYSnUgeTFtBQ_vnOOFqHt';
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-const SLOT_LABELS = { matin: 'Matin (10h-12h)', apresmidi: 'Après-midi (12h-18h)' };
-
-function dateFr(iso){
+let sb = null;
+try{ sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }catch(e){}
+const TOKEN = new URLSearchParams(location.search).get('t') || '';
+const VUES = ['v-load','v-ask','v-late','v-done','v-bad'];
+function show(id){ VUES.forEach(function(v){ document.getElementById(v).hidden = (v !== id); }); }
+function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function creneauTxt(c){ return c === 'matin' ? 'matin, entre 10h et 12h' : (c === 'apresmidi' ? 'après-midi, entre 12h et 18h' : ''); }
+function dateTxt(iso){
   if(!iso) return '';
-  const d = new Date(iso + 'T00:00:00');
-  return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  var t = new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  return t.charAt(0).toUpperCase() + t.slice(1);
 }
-
-function escapeHtml(str){
-  const div = document.createElement('div');
-  div.textContent = str || '';
-  return div.innerHTML;
+function recap(d){
+  return '<b>' + esc(dateTxt(d.date)) + '</b><br>' + esc(creneauTxt(d.creneau)) +
+    (d.appareil ? '<br>' + esc(d.appareil) : '') + (d.adresse ? '<br>' + esc(d.adresse) : '');
 }
-
-// Recule de `hoursToSubtract` heures ouvrées (lun-sam, 10h-18h) à partir de endDate
-function subtractBusinessHours(endDate, hoursToSubtract){
-  let remaining = hoursToSubtract;
-  let cursor = new Date(endDate);
-  let safety = 0;
-  while(remaining > 0 && safety < 500){
-    safety++;
-    const dayOfWeek = cursor.getDay();
-    const dayStart = new Date(cursor); dayStart.setHours(10,0,0,0);
-    if(dayOfWeek === 0 || cursor <= dayStart){
-      // Dimanche, ou avant l'ouverture : on saute à la fin de la journée ouvrée précédente
-      cursor.setDate(cursor.getDate() - 1);
-      cursor.setHours(18,0,0,0);
-      continue;
-    }
-    const availableInDay = (cursor - dayStart) / 3600000;
-    if(availableInDay >= remaining){
-      cursor = new Date(cursor.getTime() - remaining * 3600000);
-      remaining = 0;
-    } else {
-      remaining -= availableInDay;
-      cursor = new Date(dayStart);
-    }
-  }
-  return cursor;
+async function appel(action){
+  var res = await sb.functions.invoke('annuler-rdv', { body: { token: TOKEN, action: action } });
+  return res.data || null;
 }
-
-function getCancelPolicyInfo(dateISO, creneau){
-  const rdvStart = new Date(dateISO + 'T00:00:00');
-  rdvStart.setHours(creneau === 'matin' ? 10 : 12, 0, 0, 0);
-  const deadline = subtractBusinessHours(rdvStart, 24);
-  const isLate = new Date() > deadline;
-  return { isLate };
-}
-
-async function init(){
-  const params = new URLSearchParams(window.location.search);
-  const appId = params.get('id');
-  const content = document.getElementById('content');
-
-  if(!appId){
-    content.innerHTML = '<div class="state-message error">Lien invalide. Merci de nous contacter directement au 07 59 70 54 97.</div>';
-    return;
-  }
-
+(async function(){
+  if(!sb || TOKEN.length < 20){ show('v-bad'); return; }
   try{
-    const { data, error } = await sb.from('rdv').select('*').eq('app_id', appId).single();
-    if(error || !data){
-      content.innerHTML = '<div class="state-message error">Rendez-vous introuvable. Il a peut-être déjà été annulé, ou le lien est incorrect.</div>';
-      return;
-    }
-
-    if(data.statut === 'annule'){
-      content.innerHTML = '<div class="state-message">Ce rendez-vous est déjà annulé.</div>';
-      return;
-    }
-
-    if(data.statut === 'effectue'){
-      content.innerHTML = '<div class="state-message">Ce rendez-vous a déjà eu lieu, il ne peut plus être annulé en ligne. Pour toute question, contactez-nous au 07 59 70 54 97.</div>';
-      return;
-    }
-
-    const { isLate } = getCancelPolicyInfo(data.date, data.creneau);
-    const policyBox = isLate
-      ? `<div style="background:rgba(255,107,107,0.08);border-left:3px solid var(--red);border-radius:8px;padding:0.8rem 1rem;margin-top:1rem;font-size:0.85rem;color:var(--white);">
-           <strong>⚠️ Annulation tardive</strong><br>
-           Ce rendez-vous est à moins de 24 heures ouvrées. Conformément à nos <a href="/cgv.html" target="_blank" style="color:var(--orange);">CGV</a>, une indemnité pouvant atteindre 50 % du montant estimé de l'intervention pourra vous être demandée.
-         </div>`
-      : `<div style="background:rgba(74,222,128,0.08);border-left:3px solid #4ade80;border-radius:8px;padding:0.8rem 1rem;margin-top:1rem;font-size:0.85rem;color:var(--white);">
-           ✅ Vous annulez dans les délais : aucun frais ne sera appliqué.
-         </div>`;
-
-    content.innerHTML = `
-      <h1>Annuler mon rendez-vous</h1>
-      <div class="detail-row">
-        <div class="detail-label">Date</div>
-        <div class="detail-value">${escapeHtml(dateFr(data.date))}</div>
-      </div>
-      <div class="detail-row">
-        <div class="detail-label">Créneau</div>
-        <div class="detail-value">${escapeHtml(SLOT_LABELS[data.creneau] || data.creneau || '')}</div>
-      </div>
-      <div class="detail-row">
-        <div class="detail-label">Intervention</div>
-        <div class="detail-value">${escapeHtml(data.appareil || '')}</div>
-      </div>
-      ${policyBox}
-      <button class="btn-cancel" id="confirm-cancel-btn">🚫 Confirmer l'annulation</button>
-    `;
-
-    document.getElementById('confirm-cancel-btn').addEventListener('click', async () => {
-      if(isLate){
-        const ok = confirm("Ce rendez-vous est à moins de 24 heures ouvrées. Une indemnité pouvant atteindre 50 % du montant de l'intervention pourra vous être demandée. Confirmer l'annulation ?");
-        if(!ok) return;
-      }
-      const btn = document.getElementById('confirm-cancel-btn');
-      btn.disabled = true;
-      btn.textContent = 'Annulation en cours…';
-      try{
-        const { error: updateError } = await sb.from('rdv').update({ statut: 'annule' }).eq('app_id', appId);
-        if(updateError) throw updateError;
-        content.innerHTML = '<div class="state-message success">✅ Votre rendez-vous a bien été annulé. Vous pouvez reprendre rendez-vous à tout moment depuis notre site.</div>';
-      }catch(e){
-        console.error('Erreur annulation :', e);
-        content.innerHTML = '<div class="state-message error">Une erreur est survenue. Merci de nous contacter au 07 59 70 54 97.</div>';
-      }
-    });
+    var d = await appel('voir');
+    if(!d){ show('v-bad'); return; }
+    if(d.statut === 'ok'){
+      document.getElementById('ask-box').innerHTML = recap(d);
+      document.getElementById('ask-lim').textContent = 'Annulation possible jusqu\'au ' + d.limite_texte + '.';
+      show('v-ask');
+    } else if(d.statut === 'hors_delai'){ show('v-late'); }
+    else if(d.statut === 'deja' || d.statut === 'annule'){
+      document.getElementById('done-txt').textContent = 'Ce rendez-vous est annulé.';
+      show('v-done');
+    } else { show('v-bad'); }
+  }catch(e){ show('v-bad'); }
+})();
+document.getElementById('btn-annuler').addEventListener('click', async function(){
+  var b = this; b.disabled = true; b.textContent = 'Annulation…';
+  document.getElementById('ask-err').hidden = true;
+  try{
+    var d = await appel('annuler');
+    if(d && (d.statut === 'annule' || d.statut === 'deja')){
+      document.getElementById('done-txt').textContent = 'Votre rendez-vous du ' + dateTxt(d.date).toLowerCase() + ' a bien été annulé. Un email de confirmation vous a été envoyé. Vous pouvez reprendre rendez-vous quand vous voulez.';
+      show('v-done');
+    } else if(d && d.statut === 'hors_delai'){ show('v-late'); }
+    else { throw new Error('echec'); }
   }catch(e){
-    console.error('Erreur chargement RDV :', e);
-    content.innerHTML = '<div class="state-message error">Une erreur est survenue. Merci de nous contacter au 07 59 70 54 97.</div>';
+    b.disabled = false; b.textContent = 'Confirmer l\'annulation';
+    document.getElementById('ask-err').hidden = false;
   }
-}
-
-init();
+});
 </script>
 </body>
 </html>
