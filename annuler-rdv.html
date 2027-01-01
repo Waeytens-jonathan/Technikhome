@@ -33,6 +33,12 @@ h1{font-size:1.5rem;font-weight:500;line-height:1.25;margin-bottom:12px}
 .btn-or{background:var(--or);color:#0d1b2a}
 .btn-red{background:#c0392b;color:#fff}
 .btn-out{background:transparent;color:var(--txt);border:1px solid var(--mut);font-weight:500}
+.mt{margin:18px 0 4px;font-size:.9rem;color:var(--mut)}
+.opt{display:flex;align-items:center;gap:10px;padding:11px 12px;margin-top:8px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:.95rem;line-height:1.35;background:transparent}
+.opt input{accent-color:var(--or);width:18px;height:18px;flex:0 0 auto;margin:0}
+.opt:has(input:checked){border-color:var(--or);background:var(--card)}
+.prec{display:none;width:100%;margin-top:8px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:inherit;font-size:.95rem;resize:vertical;min-height:70px}
+.prec.on{display:block}
 .btn[disabled]{opacity:.6;cursor:default}
 .lim{font-size:.85rem;color:var(--mut);line-height:1.5}
 [hidden]{display:none !important}
@@ -49,6 +55,16 @@ h1{font-size:1.5rem;font-weight:500;line-height:1.25;margin-bottom:12px}
     <h1>Annuler ce rendez-vous ?</h1>
     <div class="box" id="ask-box"></div>
     <p class="lim" id="ask-lim"></p>
+    <p class="mt">Pourquoi annulez-vous ? <span>(facultatif)</span></p>
+    <div id="motifs" role="radiogroup" aria-label="Motif d'annulation">
+      <label class="opt"><input type="radio" name="motif" value="resolu">Le problème est résolu</label>
+      <label class="opt"><input type="radio" name="motif" value="indisponible">Je ne suis plus disponible à cette date</label>
+      <label class="opt"><input type="radio" name="motif" value="autre_solution">J'ai trouvé une autre solution</label>
+      <label class="opt"><input type="radio" name="motif" value="plus_reparer">Je ne souhaite plus faire réparer l'appareil</label>
+      <label class="opt"><input type="radio" name="motif" value="autre">Autre</label>
+    </div>
+    <textarea class="prec" id="motif-prec" maxlength="200" placeholder="Précisez si vous le souhaitez" aria-label="Précision sur le motif"></textarea>
+
     <button type="button" class="btn btn-red" id="btn-annuler">Confirmer l'annulation</button>
     <a class="btn btn-out" href="https://www.technikhome.fr">Garder mon rendez-vous</a>
     <p class="sub" id="ask-err" style="margin-top:14px;color:#f3a6a0" hidden>L'annulation n'a pas pu aboutir. Merci de m'appeler au <a href="tel:+33759705497">07 59 70 54 97</a>.</p>
@@ -96,8 +112,10 @@ function recap(d){
   return '<b>' + esc(dateTxt(d.date)) + '</b><br>' + esc(creneauTxt(d.creneau)) +
     (d.appareil ? '<br>' + esc(d.appareil) : '') + (d.adresse ? '<br>' + esc(d.adresse) : '');
 }
-async function appel(action){
-  var res = await sb.functions.invoke('annuler-rdv', { body: { token: TOKEN, action: action } });
+async function appel(action, extra){
+  var body = { token: TOKEN, action: action };
+  if(extra){ body.motif = extra.motif; body.precision = extra.precision; }
+  var res = await sb.functions.invoke('annuler-rdv', { body: body });
   return res.data || null;
 }
 (async function(){
@@ -116,11 +134,18 @@ async function appel(action){
     } else { show('v-bad'); }
   }catch(e){ show('v-bad'); }
 })();
+document.querySelectorAll('input[name="motif"]').forEach(function(r){
+  r.addEventListener('change', function(){
+    var on = document.querySelector('input[name="motif"]:checked').value === 'autre';
+    document.getElementById('motif-prec').classList.toggle('on', on);
+  });
+});
 document.getElementById('btn-annuler').addEventListener('click', async function(){
   var b = this; b.disabled = true; b.textContent = 'Annulation…';
   document.getElementById('ask-err').hidden = true;
   try{
-    var d = await appel('annuler');
+    var ch = document.querySelector('input[name="motif"]:checked');
+    var d = await appel('annuler', { motif: ch ? ch.value : '', precision: document.getElementById('motif-prec').value });
     if(d && (d.statut === 'annule' || d.statut === 'deja')){
       document.getElementById('done-txt').textContent = 'Votre rendez-vous du ' + dateTxt(d.date).toLowerCase() + ' a bien été annulé. Un email de confirmation vous a été envoyé. Vous pouvez reprendre rendez-vous quand vous voulez.';
       show('v-done');
