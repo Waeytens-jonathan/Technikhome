@@ -38,7 +38,7 @@
   })();
 
   window.siteConfig.then(function(data){
-    if(!data || !data.banniere_active) return;
+    if(!data || !data.banniere_active){ if(data){ try{ localStorage.removeItem('th_banniere'); }catch(e){} } return; }
     var fmt = function(iso){ return new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' }); };
     var todayISO = new Date().toISOString().slice(0,10);
     var debut = data.banniere_date_debut || null;
@@ -55,6 +55,7 @@
       if(fin) msg += ' · RDV possibles sur les jours ouverts';
       texte.textContent = msg;
       banniere.style.display = 'block';
+      try{ localStorage.setItem('th_banniere', msg); }catch(e){}
     }
     // Avec une date de retour, on peut réserver sur les jours ouverts (le calendrier grise les jours fermés).
     // Sans date de fin, on ne sait pas quand on rouvre : prise de RDV bloquée.
